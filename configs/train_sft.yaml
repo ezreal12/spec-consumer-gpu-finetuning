@@ -1,0 +1,132 @@
+# ============================================================
+# SFT (Supervised Fine-Tuning) 설정 파일
+# ============================================================
+# SFT란? "정답이 있는 예제"를 보여주며 모델을 학습시키는 방법입니다.
+# 이 파일의 값을 바꿔보며 파인튜닝 결과 변화를 실험하세요!
+#
+# 팁: 처음에는 기본값 그대로 실행해보고,
+#      이후 하나씩 값을 바꿔가며 차이를 비교해보세요.
+# ============================================================
+
+# === 모델 설정 ===
+# 파인튜닝할 베이스 모델 (HuggingFace 모델 이름)
+# unsloth/ 접두사가 붙으면 unsloth 최적화가 적용된 버전입니다
+model_name: "unsloth/Llama-3.2-3B-Instruct"
+
+# 모델이 한 번에 처리할 수 있는 최대 토큰(단어) 수
+# 길수록 긴 대화를 처리할 수 있지만, VRAM을 더 많이 씁니다
+max_seq_length: 2048
+
+# 4bit 양자화 사용 여부
+# true  = QLoRA (4-bit) → VRAM 적게 사용 (8GB GPU도 가능!)
+# false = LoRA (16-bit) → 더 정확하지만 VRAM 많이 필요
+load_in_4bit: true
+
+# === LoRA 설정 ===
+# LoRA: 전체 모델을 수정하지 않고, 작은 "어댑터"만 학습하는 기법
+# 이렇게 하면 적은 GPU 메모리로도 파인튜닝이 가능합니다!
+
+# [실험 포인트] rank 값을 바꿔보세요: 8, 16, 32, 64
+#   - 작은 rank (8)  = 적은 파라미터, 빠른 학습, 낮은 VRAM 사용
+#   - 큰 rank (64)   = 많은 파라미터, 더 정확할 수 있지만 느림
+#   - 추천: 16부터 시작해서 결과를 보고 조정하세요
+lora_r: 16
+
+# LoRA 스케일링 계수: 일반적으로 rank의 2배로 설정합니다
+# 이 값이 클수록 LoRA 어댑터의 영향력이 커집니다
+lora_alpha: 32
+
+# 드롭아웃: 과적합(overfitting)을 방지하는 정규화 기법
+# 0.0 = 드롭아웃 없음, 0.1 = 10% 뉴런을 랜덤으로 비활성화
+lora_dropout: 0.05
+
+# LoRA를 적용할 모델 내부 모듈들
+# 이 모듈들이 "학습 가능한 어댑터"로 교체됩니다
+target_modules:
+  - q_proj      # Query 투영 (어텐션 메커니즘의 일부)
+  - k_proj      # Key 투영
+  - v_proj      # Value 투영
+  - o_proj      # Output 투영
+  - gate_proj   # 게이트 투영 (FFN의 일부)
+  - up_proj     # 업 투영
+  - down_proj   # 다운 투영
+
+# === 학습 설정 ===
+
+# 전체 데이터를 몇 번 반복 학습할지 (에포크 수)
+# 1 = 데이터를 1번만 봄, 3 = 3번 반복하여 학습
+num_train_epochs: 3
+
+# GPU에 한 번에 올리는 데이터 수 (배치 크기)
+# 큰 값 = 빠르지만 VRAM 많이 사용, 작은 값 = 느리지만 VRAM 절약
+per_device_train_batch_size: 4
+
+# 그래디언트 누적 횟수
+# 유효 배치 크기 = batch_size x accumulation = 4 x 4 = 16
+# VRAM이 부족할 때 배치 크기 대신 이 값을 늘리면 됩니다
+gradient_accumulation_steps: 4
+
+# 학습률: 모델이 한 번에 얼마나 많이 배울지 결정합니다
+# 너무 크면 = 학습이 불안정, 너무 작으면 = 학습이 느림
+# 2e-4 (0.0002)는 LoRA 파인튜닝에 일반적인 값입니다
+learning_rate: 2.0e-4
+
+# 워밍업 비율: 학습 초반에 학습률을 서서히 올리는 구간
+# 0.03 = 전체 학습의 3%를 워밍업에 사용
+warmup_ratio: 0.03
+
+# 가중치 감쇠: 모델이 너무 복잡해지는 것을 방지합니다
+weight_decay: 0.01
+
+# 학습률 스케줄러: 학습률을 시간에 따라 어떻게 변화시킬지
+# "cosine" = 코사인 곡선처럼 점점 줄어듦 (가장 일반적)
+lr_scheduler_type: "cosine"
+
+# 그래디언트 클리핑: 그래디언트가 너무 커지는 것을 방지합니다
+# 학습 안정성을 위해 1.0으로 설정하는 것이 일반적입니다
+max_grad_norm: 1.0
+
+# 부동소수점 정밀도 설정
+# fp16: 16-bit 부동소수점 (구형 GPU용)
+fp16: false
+# bf16: Brain Float 16 (Ampere 이상 GPU에서 사용, RTX 30xx/40xx)
+# bf16이 fp16보다 수치 안정성이 좋습니다
+bf16: true
+
+# === 저장 설정 ===
+
+# 학습된 모델이 저장될 경로
+output_dir: "models/sft-dnd-lora"
+
+# 몇 스텝마다 모델을 저장할지
+# 학습 중간에 문제가 생겨도 여기서부터 이어서 할 수 있습니다
+save_steps: 500
+
+# 몇 스텝마다 학습 로그를 출력할지 (loss 값 등)
+logging_steps: 10
+
+# 몇 스텝마다 검증(validation)을 할지
+eval_steps: 250
+
+# 최대 체크포인트 보관 수 (디스크 공간 절약)
+# 3 = 가장 최근 3개만 유지, 나머지는 자동 삭제
+save_total_limit: 3
+
+# === MLflow 설정 ===
+# 학습 실험을 기록하는 도구 (나중에 결과 비교에 유용합니다)
+mlflow_tracking_uri: "file:./mlruns"
+mlflow_experiment_name: "dnd-sft-finetuning"
+
+# === 데이터셋 설정 ===
+# 02_prepare_data.py가 저장한 전처리된 데이터셋 경로
+# 이 경로 아래에 train/, validation/ 폴더가 있어야 합니다
+dataset_dir: "data/processed/dnd-mechanics-chat"
+
+# === 시스템 프롬프트 ===
+# 모델에게 부여하는 "역할" 설명입니다
+# 이 프롬프트는 모든 대화의 시작에 자동으로 추가됩니다
+system_prompt: |
+  You are a knowledgeable D&D 3.5 Edition rules expert. You provide accurate
+  rules interpretations, spell descriptions, combat mechanics, and character
+  building advice based on the D&D 3.5 SRD (System Reference Document).
+  Always cite specific rules when possible.

@@ -1,0 +1,105 @@
+# =============================================================================
+# Docker Compose - GPU 파인튜닝 & LLM 서빙/모니터링 스택
+# =============================================================================
+# 구성 서비스:
+#   - Ollama: GPU 기반 LLM 추론 서버
+#   - Open-WebUI: 웹 기반 채팅 인터페이스
+#   - MLflow: ML 실험 추적 및 모델 관리
+#   - Prometheus: 시스템/서비스 메트릭 수집
+#   - Grafana: 모니터링 대시보드 시각화
+# =============================================================================
+
+services:
+  # === Ollama - GPU 기반 LLM 서빙 ===
+  # GGUF 포맷 모델을 GPU 가속으로 서빙하는 추론 서버
+  # API 엔드포인트: http://localhost:11434
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"                    # Ollama REST API 포트
+    volumes:
+      - ollama_data:/root/.ollama        # 모델 캐시 및 설정 영구 저장
+      - ./models/gguf:/models            # 로컬 GGUF 모델 파일 마운트
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1                   # GPU 1개 할당 (필요 시 all로 변경)
+              capabilities: [gpu]        # NVIDIA GPU 기능 활성화
+    restart: unless-stopped              # 수동 중지 외에는 항상 재시작
+
+  # === Open-WebUI - 웹 채팅 인터페이스 ===
+  # Ollama와 연동하여 브라우저에서 LLM과 대화할 수 있는 UI 제공
+  # 접속 주소: http://localhost:3000 (기본값)
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    ports:
+      - "${OPEN_WEBUI_PORT:-3000}:8080"  # 호스트 포트 환경변수로 설정 가능 (기본: 3000)
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434  # 내부 네트워크로 Ollama 연결
+      - WEBUI_AUTH=false                     # 인증 비활성화 (개발 환경용)
+    volumes:
+      - open_webui_data:/app/backend/data    # 대화 이력 및 설정 영구 저장
+    depends_on:
+      - ollama                               # Ollama 서비스 시작 후 실행
+    restart: unless-stopped
+
+  # === MLflow - 실험 추적 서버 ===
+  # 파인튜닝 실험의 파라미터, 메트릭, 아티팩트를 추적/관리
+  # 웹 UI: http://localhost:5000
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.0
+    ports:
+      - "5000:5000"                          # MLflow 웹 UI 포트
+    volumes:
+      - ./mlruns:/mlflow/mlruns              # 실험 실행 기록 (호스트에서 직접 접근 가능)
+      - mlflow_artifacts:/mlflow/artifacts   # 모델 아티팩트 저장소
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri file:///mlflow/mlruns
+      --default-artifact-root /mlflow/artifacts
+    restart: unless-stopped
+
+  # === Prometheus - 메트릭 수집 ===
+  # Ollama 및 시스템 메트릭을 주기적으로 수집하여 저장
+  # 웹 UI: http://localhost:9090
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"                          # Prometheus 웹 UI 및 쿼리 API 포트
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml  # 스크랩 설정 파일
+      - prometheus_data:/prometheus          # 시계열 데이터 영구 저장
+    restart: unless-stopped
+
+  # === Grafana - 모니터링 대시보드 ===
+  # Prometheus 데이터를 기반으로 시각화 대시보드 제공
+  # 접속 주소: http://localhost:3001 (기본 비밀번호: admin123)
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"                          # 호스트 3001 → 컨테이너 3000 (Open-WebUI와 충돌 방지)
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin123}  # 관리자 비밀번호
+      - GF_AUTH_ANONYMOUS_ENABLED=true       # 익명 접근 허용 (읽기 전용)
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer    # 익명 사용자 역할: 뷰어
+    volumes:
+      - grafana_data:/var/lib/grafana                              # 대시보드/설정 영구 저장
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning # 데이터소스/대시보드 자동 설정
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards # 대시보드 JSON 파일
+    depends_on:
+      - prometheus                           # Prometheus 시작 후 실행
+    restart: unless-stopped
+
+# =============================================================================
+# 볼륨 정의 - Docker 관리형 영구 저장소
+# =============================================================================
+volumes:
+  ollama_data:          # Ollama 모델 캐시 및 내부 설정
+  open_webui_data:      # Open-WebUI 대화 이력 및 사용자 설정
+  mlflow_artifacts:     # MLflow 모델 아티팩트 (체크포인트, 모델 파일 등)
+  prometheus_data:      # Prometheus 시계열 메트릭 데이터
+  grafana_data:         # Grafana 대시보드 및 사용자 설정

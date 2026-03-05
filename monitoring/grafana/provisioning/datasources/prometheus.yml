@@ -1,0 +1,19 @@
+# =============================================================================
+# Grafana 데이터소스 자동 프로비저닝 설정
+# =============================================================================
+# Grafana 시작 시 Prometheus를 데이터소스로 자동 등록합니다.
+# 수동으로 UI에서 추가할 필요 없이 즉시 사용 가능합니다.
+# =============================================================================
+
+apiVersion: 1
+
+datasources:
+  # --- Prometheus 데이터소스 ---
+  - name: Prometheus                     # Grafana에서 표시될 데이터소스 이름
+    type: prometheus                     # 데이터소스 타입
+    access: proxy                        # Grafana 서버를 통해 프록시 접근 (브라우저 직접 접근 아님)
+    url: http://prometheus:9090          # Docker 내부 네트워크를 통한 Prometheus 주소
+    isDefault: true                      # 기본 데이터소스로 설정 (대시보드에서 자동 선택됨)
+    editable: true                       # UI에서 설정 수정 허용
+    jsonData:
+      timeInterval: '15s'               # Prometheus 스크랩 간격과 동일하게 설정

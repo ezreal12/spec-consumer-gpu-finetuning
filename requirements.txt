@@ -1,0 +1,68 @@
+# ============================================================
+# 소비자 GPU 파인튜닝 프로젝트 - 필요 패키지 목록
+# ============================================================
+# 설치 방법: pip install -r requirements.txt
+# 참고: CUDA가 설치된 GPU 환경에서 실행해야 합니다
+# ============================================================
+
+# === 핵심 프레임워크 ===
+# unsloth: 파인튜닝 속도를 2~5배 빠르게 해주는 최적화 라이브러리
+unsloth[colab-new]
+# trl: HuggingFace의 강화학습 기반 학습 라이브러리 (SFT, DPO 등)
+trl>=0.12.0
+# transformers: HuggingFace의 핵심 모델 라이브러리
+transformers>=4.46.0
+# datasets: HuggingFace 데이터셋 로딩/처리 도구
+datasets>=3.0.0
+# accelerate: 분산 학습 및 GPU 활용 최적화 도구
+accelerate>=1.0.0
+# peft: LoRA 등 파라미터 효율적 파인튜닝 라이브러리
+peft>=0.13.0
+# bitsandbytes: 4bit/8bit 양자화를 가능하게 해주는 라이브러리
+bitsandbytes>=0.44.0
+
+# === 데이터 처리 ===
+# pandas: 표 형태의 데이터를 다루는 도구 (엑셀과 비슷)
+pandas
+# numpy: 수치 계산의 기본 라이브러리
+numpy
+# matplotlib: 그래프/차트를 그리는 라이브러리
+matplotlib
+# seaborn: matplotlib 기반의 예쁜 통계 그래프 라이브러리
+seaborn
+
+# === 실험 추적 ===
+# mlflow: 학습 실험의 파라미터, 결과를 기록하고 비교하는 도구
+mlflow>=2.17.0
+# dvc: 대용량 데이터/모델 파일의 버전 관리 도구 (Git for Data)
+dvc>=3.50.0
+
+# === 평가 ===
+# lm-eval: 언어 모델의 성능을 표준 벤치마크로 측정하는 도구
+lm-eval>=0.4.5
+# scikit-learn: 머신러닝 유틸리티 (정확도, F1 스코어 등 계산)
+scikit-learn
+
+# === 서빙/API ===
+# requests: HTTP 요청을 보내는 라이브러리 (API 호출용)
+requests
+# openai: OpenAI 호환 API 클라이언트 (Ollama도 이 형식 지원)
+openai
+# httpx: 비동기 HTTP 클라이언트 (고급 API 호출용)
+httpx
+
+# === 설정 ===
+# pyyaml: YAML 설정 파일을 읽고 쓰는 라이브러리
+pyyaml
+# python-dotenv: .env 파일에서 환경변수를 로드하는 도구
+python-dotenv
+
+# === GGUF 변환 ===
+# llama-cpp-python: GGUF 포맷 변환 및 로컬 추론에 사용
+llama-cpp-python
+
+# === 유틸리티 ===
+# tqdm: 진행률 표시줄 (긴 작업의 진행 상황을 보여줌)
+tqdm
+# rich: 터미널에 예쁜 텍스트, 테이블, 진행률을 표시하는 도구
+rich

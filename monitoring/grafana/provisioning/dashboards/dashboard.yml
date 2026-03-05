@@ -1,0 +1,22 @@
+# =============================================================================
+# Grafana 대시보드 자동 프로비저닝 설정
+# =============================================================================
+# 지정된 폴더의 JSON 대시보드 파일을 Grafana 시작 시 자동으로 불러옵니다.
+# 새 대시보드 JSON 파일을 폴더에 추가하면 자동으로 Grafana에 등록됩니다.
+# =============================================================================
+
+apiVersion: 1
+
+providers:
+  # --- LLM 모니터링 대시보드 프로바이더 ---
+  - name: 'LLM 모니터링'                  # 프로바이더 이름 (Grafana UI에서 표시)
+    orgId: 1                              # 기본 조직 ID
+    folder: ''                            # 루트 폴더에 대시보드 배치 (빈 문자열 = 루트)
+    type: file                            # 파일 시스템에서 대시보드 로드
+    disableDeletion: false                # UI에서 대시보드 삭제 허용
+    editable: true                        # UI에서 대시보드 수정 허용
+    updateIntervalSeconds: 30             # 파일 변경 감지 주기 (30초)
+    allowUiUpdates: true                  # UI에서 수정한 내용 저장 허용
+    options:
+      path: /var/lib/grafana/dashboards   # 대시보드 JSON 파일 경로 (컨테이너 내부)
+      foldersFromFilesStructure: false    # 하위 폴더 구조를 Grafana 폴더로 매핑하지 않음

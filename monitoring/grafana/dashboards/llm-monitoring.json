@@ -1,0 +1,250 @@
+{
+  "__comment": "LLM 서빙 모니터링 대시보드 - Ollama 및 인프라 상태 시각화",
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "__comment_panel1": "패널 1: 서비스 상태 (Up/Down) - 각 서비스의 가동 상태를 실시간으로 표시",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 1,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "10.0.0",
+      "targets": [
+        {
+          "__comment_target": "up 메트릭: 1이면 서비스 정상, 0이면 다운",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "up",
+          "legendFormat": "{{job}}",
+          "refId": "A"
+        }
+      ],
+      "title": "서비스 상태 (Up/Down)",
+      "description": "각 스크랩 대상 서비스의 가동 상태를 표시합니다. UP(녹색)은 정상, DOWN(빨간색)은 장애를 의미합니다.",
+      "type": "stat"
+    },
+    {
+      "__comment_panel2": "패널 2: HTTP 요청 수 - Prometheus가 수집한 총 HTTP 요청 수 추이",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "요청 수 (초당)",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "gradientMode": "scheme",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 6
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "calcs": ["mean", "max"],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "10.0.0",
+      "targets": [
+        {
+          "__comment_target": "Prometheus 자체 HTTP 요청 비율 (rate 함수로 초당 요청 수 계산)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "rate(prometheus_http_requests_total[5m])",
+          "legendFormat": "{{handler}} ({{code}})",
+          "refId": "A"
+        }
+      ],
+      "title": "HTTP 요청 수 (초당)",
+      "description": "Prometheus가 수집한 HTTP 요청의 초당 비율입니다. Ollama에 커스텀 메트릭이 있는 경우 별도 쿼리를 추가하세요.",
+      "type": "timeseries"
+    },
+    {
+      "__comment_panel3": "패널 3: 시스템 메트릭 안내 - GPU/시스템 모니터링 확장 가이드",
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Dashboard --"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 14
+      },
+      "id": 3,
+      "options": {
+        "code": {
+          "language": "plaintext",
+          "showLineNumbers": false,
+          "showMiniMap": false
+        },
+        "content": "# 시스템 메트릭 확장 가이드\n\n이 대시보드는 기본 서비스 상태 모니터링을 제공합니다.  \n아래 Exporter를 추가하면 더 상세한 시스템 메트릭을 수집할 수 있습니다.\n\n---\n\n## GPU 모니터링 (NVIDIA)\n- **DCGM Exporter** 설치: `nvidia/dcgm-exporter` 컨테이너 추가\n- 수집 메트릭: GPU 사용률, VRAM 사용량, 온도, 전력 소비\n- Prometheus 타겟 추가: `dcgm-exporter:9400`\n\n## CPU / 메모리 / 디스크 모니터링\n- **Node Exporter** 설치: `prom/node-exporter` 컨테이너 추가\n- 수집 메트릭: CPU 사용률, 메모리 사용량, 디스크 I/O, 네트워크 트래픽\n- Prometheus 타겟 추가: `node-exporter:9100`\n\n## Ollama 추론 메트릭\n- Ollama의 `/metrics` 엔드포인트에서 제공하는 메트릭 확인\n- 추론 지연 시간, 토큰 처리량 등을 패널로 추가 가능\n\n---\n\n> **참고**: 각 Exporter를 `docker-compose.yml`에 서비스로 추가하고,  \n> `prometheus.yml`에 스크랩 타겟을 등록하면 자동으로 메트릭이 수집됩니다.",
+        "mode": "markdown"
+      },
+      "pluginVersion": "10.0.0",
+      "title": "시스템 메트릭 안내",
+      "description": "GPU, CPU, 메모리 등 시스템 수준 모니터링을 위한 확장 가이드입니다.",
+      "type": "text"
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["llm", "ollama", "모니터링"],
+  "templating": {
+    "list": [
+      {
+        "__comment_variable": "Prometheus 데이터소스를 변수로 정의하여 대시보드 이식성 확보",
+        "current": {
+          "selected": false,
+          "text": "Prometheus",
+          "value": "Prometheus"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "multi": false,
+        "name": "DS_PROMETHEUS",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "LLM 서빙 모니터링",
+  "uid": "llm-monitoring-dashboard",
+  "version": 1
+}

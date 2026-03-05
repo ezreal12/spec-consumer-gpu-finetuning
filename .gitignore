@@ -1,0 +1,105 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# Cache and temporary files
+.cache
+*.cache
+.pytest_cache/
+.coverage
+htmlcov/
+.hypothesis/
+
+# ML Framework specific
+unsloth_compiled_cache/
+*.pth
+*.safetensors
+.wandb/
+
+# MLflow (experiment tracking - don't commit)
+mlruns/
+.mlflow/
+
+# Temporary outputs
+outputs/*.png
+outputs/*.jpg
+outputs/*.json
+*.log
+*.out
+
+# DVC (if used)
+.dvc/
+.dvc.lock
+
+# Large data caches
+*.arrow
+.arrow_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+.env.local
+.env.*.local
+temp/
+tmp/
+
+# Large model files (GGUF, merged safetensors)
+*.gguf
+models/gguf/model-*.safetensors
+models/gguf/model.safetensors.index.json
+models/gguf_gguf/
+models/sft-dnd-lora/checkpoint-*/optimizer.pt
+models/sft-dnd-lora/checkpoint-*/scheduler.pt
+*.bin
+
+# HuggingFace caches
+huggingface_tokenizers_cache/
+
+# Claude Code / Serena tool configs (third-party skills)
+.claude/skills/
+.claude/tools/
+.claude/commands/

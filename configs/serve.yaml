@@ -1,0 +1,65 @@
+# ============================================================
+# Ollama 서빙 설정 파일
+# ============================================================
+# 파인튜닝된 모델을 GGUF로 변환한 후,
+# Ollama를 통해 로컬에서 서빙하기 위한 설정입니다.
+#
+# Ollama란? 로컬 PC에서 LLM을 쉽게 실행할 수 있게 해주는 도구입니다.
+# 변환된 모델을 Ollama에 등록하면, API나 채팅으로 사용할 수 있습니다.
+#
+# 사전 준비: Ollama가 설치되어 있어야 합니다
+#   설치: https://ollama.ai
+# ============================================================
+
+# === 모델 설정 ===
+
+# Ollama에 등록할 커스텀 모델의 이름
+# 등록 후 `ollama run dnd-expert` 명령어로 대화할 수 있습니다
+model_name: "dnd-expert"
+
+# GGUF 모델 파일이 저장된 디렉토리 경로
+# make convert 단계에서 이 경로에 파일이 생성됩니다
+gguf_path: "models/gguf"
+
+# Ollama Modelfile 경로
+# Modelfile은 모델의 설정(시스템 프롬프트, 파라미터 등)을 정의합니다
+modelfile_path: "models/gguf/Modelfile-q4_k_m"
+
+# === 서버 설정 ===
+
+# Ollama API 서버 주소
+# 기본값은 localhost:11434 (변경할 필요 없음)
+ollama_host: "http://localhost:11434"
+
+# API 요청 타임아웃 (초)
+# 긴 답변 생성 시 시간이 걸릴 수 있으므로 넉넉하게 설정
+request_timeout: 120
+
+# === 생성 파라미터 ===
+
+# 생성 온도: 답변의 다양성을 조절합니다
+# 0.7은 적당히 창의적이면서도 정확한 답변을 생성합니다
+temperature: 0.7
+
+# 최대 토큰 수: 한 번에 생성할 최대 답변 길이
+max_tokens: 1024
+
+# top-p (nucleus sampling)
+top_p: 0.9
+
+# 반복 억제: 같은 내용을 반복하지 않도록 합니다
+repeat_penalty: 1.1
+
+# === 테스트 질문 목록 ===
+# 서빙 후 자동으로 실행할 테스트 질문들
+# 모델이 정상 동작하는지 빠르게 확인하는 용도입니다
+test_questions:
+  - "How does Fireball work in D&D 3.5?"
+  - "Can I cast two spells in one turn?"
+  - "What is the AC of full plate armor?"
+  - "How many skill points does a Rogue get per level?"
+  - "Explain the difference between a Will save and a Reflex save."
+
+# === 출력 설정 ===
+# 테스트 결과가 저장될 경로
+output_path: "outputs/serve_test_results.json"
