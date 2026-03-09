@@ -94,6 +94,126 @@ dnd_keywords:
   - "level"         # 레벨
   - "attack roll"   # 공격 굴림
 
+# === 카테고리 균형 테스트 질문 v2 (25개) ===
+# 행동 해결형, 주문/마법, 전투 규칙, 캐릭터/클래스, 장비, 몬스터, 일반 규칙
+# 카테고리별로 분배하여 모델의 D&D 지식을 폭넓게 평가합니다.
+test_questions_v2:
+  # --- 행동 해결형 (action_resolution): 7개 ---
+  - question: "I attack the goblin with my longsword. How do I resolve this?"
+    category: "action_resolution"
+    expected_format: "dice_roll"
+
+  - question: "I cast Magic Missile at the enemy mage. What happens?"
+    category: "action_resolution"
+    expected_format: "dice_roll"
+
+  - question: "I try to pick the lock on the treasure chest. What do I roll?"
+    category: "action_resolution"
+    expected_format: "dice_roll"
+
+  - question: "I attempt to grapple the orc. How does this work?"
+    category: "action_resolution"
+    expected_format: "dice_roll"
+
+  - question: "I check for traps in the corridor. What skill do I use and what do I roll?"
+    category: "action_resolution"
+    expected_format: "dice_roll"
+
+  - question: "I attack with my shortbow from 60 feet away. Are there any penalties?"
+    category: "action_resolution"
+    expected_format: "dice_roll"
+
+  - question: "I try to disarm the skeleton using my flail. How do I resolve this?"
+    category: "action_resolution"
+    expected_format: "dice_roll"
+
+  # --- 주문/마법 (spell_magic): 5개 ---
+  - question: "What are the components required to cast Fireball?"
+    category: "spell_magic"
+    expected_format: "rule_citation"
+
+  - question: "Can a level 3 Wizard cast 2nd-level spells? How many per day?"
+    category: "spell_magic"
+    expected_format: "rule_citation"
+
+  - question: "How does spell resistance work when I cast a spell on a creature with SR?"
+    category: "spell_magic"
+    expected_format: "dice_roll"
+
+  - question: "What happens if I cast a spell with a somatic component while holding a shield?"
+    category: "spell_magic"
+    expected_format: "rule_citation"
+
+  - question: "How does counterspelling work? What action does it require?"
+    category: "spell_magic"
+    expected_format: "rule_citation"
+
+  # --- 전투 규칙 (combat_rules): 4개 ---
+  - question: "Explain how attacks of opportunity are triggered and resolved."
+    category: "combat_rules"
+    expected_format: "rule_citation"
+
+  - question: "How does initiative work at the start of combat?"
+    category: "combat_rules"
+    expected_format: "dice_roll"
+
+  - question: "What is the difference between a full attack and a standard attack action?"
+    category: "combat_rules"
+    expected_format: "rule_citation"
+
+  - question: "How does cover affect AC and Reflex saving throws?"
+    category: "combat_rules"
+    expected_format: "rule_citation"
+
+  # --- 캐릭터/클래스 (character): 3개 ---
+  - question: "What class features does a Rogue gain at level 3?"
+    category: "character"
+    expected_format: "rule_citation"
+
+  - question: "How do I calculate my character's base attack bonus as a level 6 Fighter?"
+    category: "character"
+    expected_format: "rule_citation"
+
+  - question: "What are the benefits of multiclassing Fighter 4 / Wizard 3?"
+    category: "character"
+    expected_format: "rule_citation"
+
+  # --- 장비 (equipment): 2개 ---
+  - question: "What is the damage and critical threat range of a greatsword?"
+    category: "equipment"
+    expected_format: "dice_roll"
+
+  - question: "What types of armor are available and what are their AC bonuses and penalties?"
+    category: "equipment"
+    expected_format: "rule_citation"
+
+  # --- 몬스터 (monster): 2개 ---
+  - question: "What special abilities does a Beholder have?"
+    category: "monster"
+    expected_format: "rule_citation"
+
+  - question: "What is the Challenge Rating of an Adult Red Dragon and what are its key stats?"
+    category: "monster"
+    expected_format: "rule_citation"
+
+  # --- 일반 규칙 (general_rules): 2개 ---
+  - question: "How do ability score modifiers work? What modifier does a score of 16 give?"
+    category: "general_rules"
+    expected_format: "rule_citation"
+
+  - question: "What are the different types of actions available in a single round?"
+    category: "general_rules"
+    expected_format: "rule_citation"
+
+# === 포맷 패턴 (자동 응답 형식 검증) ===
+# 모델 응답이 적절한 형식인지 정규표현식으로 검증합니다.
+format_patterns:
+  dice_roll:
+    - "\\d*d\\d+"
+    - "vs\\s+(AC|DC)"
+  rule_citation:
+    - "\\b(level|spell|feat|class|DC|AC)\\b"
+
 # === 평가 결과 저장 ===
 # 평가 결과가 저장될 경로
 output_dir: "outputs/eval-results"
