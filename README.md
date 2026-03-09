@@ -27,6 +27,53 @@ DPO 학습(07) → 벤치마크(08) → 실험 비교(experiments/) → Docker �
 
 ---
 
+## 현재 프로젝트 상태 (2026-03-05 기준)
+
+### 파이프라인 진행 현황
+
+```
+✅ 01_download_data.py   → 완료 (40,365개 QA 다운로드)
+✅ 02_prepare_data.py    → 완료 (Train 36,328 / Val 4,037)
+⚠️ 03_train_sft.py      → 1 epoch 완료 (설정값 3 epoch 중 E2E 검증용 1 epoch만 실행)
+✅ 04_evaluate.py        → 완료 (1-epoch 모델 기준 베이스 vs 파인튜닝 비교)
+✅ 05_convert_gguf.py    → 완료 (Q4_K_M 1.9GB, Q8_0 3.2GB)
+⏳ 06_serve_ollama.py    → 미실행 (Ollama 미설치 환경)
+⏳ 07_train_dpo.py       → 미실행 (확장 기능)
+⏳ 08_benchmark.py       → 미실행 (MMLU/HellaSwag 벤치마크)
+```
+
+### 1-epoch 학습 결과 요약
+
+| 메트릭 | 값 |
+|--------|-----|
+| 총 스텝 | 2,271 |
+| Loss 감소 | 3.978 → 0.133 (96.7% 감소) |
+| 최종 Eval Loss | 0.125 |
+| 키워드 매칭률 | 66% → 98% (+48.5%) |
+| D&D 용어 밀도 | 0.067 → 0.274 (+309%) |
+| GPU VRAM 사용 | 4,627 / 20,470 MB (22.6%) |
+
+### 현재 산출물
+
+```
+models/sft-dnd-lora/lora-adapter/    # LoRA 어댑터 (1-epoch)
+models/sft-dnd-lora/checkpoint-*/    # 학습 체크포인트 (1500, 2000, 2271)
+models/gguf/*.gguf                   # GGUF 변환 모델 (Q4_K_M, Q8_0)
+outputs/eval_comparison.json         # 평가 메트릭
+outputs/eval_side_by_side.txt        # 베이스 vs 파인튜닝 답변 비교
+logs/                                # 학습/평가/변환 전체 로그
+```
+
+### 남은 작업
+
+1. **3 epoch 전체 학습** — `configs/train_sft.yaml`의 `num_train_epochs: 3`으로 이미 복원됨, 재실행 필요
+2. **체계적 벤치마크** — `make benchmark`로 MMLU/HellaSwag 벤치마크 실행
+3. **Ollama 서빙** — Ollama 설치 후 `make serve` 실행
+4. **DPO 학습** (선택) — `make train-dpo`로 선호도 최적화 학습
+5. **실험 비교** (선택) — `make experiment-rank/quant/model`로 하이퍼파라미터 비교
+
+---
+
 ## 빠른 시작
 
 ### 1. 환경 설정
@@ -63,6 +110,40 @@ make train       # 3. QLoRA SFT 학습
 make evaluate    # 4. 베이스 vs 파인튜닝 비교 평가
 make convert     # 5. GGUF 변환
 make serve       # 6. Ollama 서빙 + 테스트
+```
+
+### 4. 현재 상태에서 이어서 하기
+
+이미 1-epoch 학습 및 평가가 완료된 상태입니다. 이어서 작업하려면:
+
+```bash
+# 방법 A: 3 epoch 전체 학습부터 다시 (권장)
+# configs/train_sft.yaml에서 num_train_epochs: 3 확인 후
+make train       # ~4시간 소요 (RTX A4500 기준)
+make evaluate    # 3-epoch 모델 평가
+make convert     # GGUF 재변환
+make serve       # Ollama 서빙
+
+# 방법 B: 현재 1-epoch 모델로 벤치마크만 실행
+make benchmark   # MMLU/HellaSwag + 커스텀 D&D 벤치마크
+
+# 방법 C: 현재 GGUF 모델로 바로 서빙 (Ollama 설치 필요)
+ollama create dnd-expert -f models/gguf/Modelfile
+ollama run dnd-expert
+```
+
+### 5. 기존 결과 확인
+
+```bash
+# 학습 로그 확인
+cat logs/training_log.txt
+
+# 평가 결과 확인 (베이스 vs 파인튜닝 비교)
+cat outputs/eval_side_by_side.txt
+
+# MLflow UI로 학습 메트릭 시각화
+mlflow ui --backend-store-uri file:./mlruns
+# 브라우저에서 http://localhost:5000 접속
 ```
 
 ---
