@@ -1,0 +1,243 @@
+================================================================================
+모델 평가 비교 결과 (Side-by-Side)
+생성 시간: 2026-03-05 14:33:35
+베이스 모델: unsloth/Llama-3.2-3B-Instruct
+파인튜닝 모델: models/sft-dnd-lora
+================================================================================
+
+----------------------------------------
+자동 평가 메트릭 요약
+----------------------------------------
+평가 샘플 수: 50
+
+메트릭                                   베이스       파인튜닝
+----------------------------------------------------
+키워드 매칭율                            0.6600     0.9800
+빈 응답 비율                            0.0000     0.0000
+반복 응답 비율                           0.0000     0.0000
+D&D 용어 밀도                          0.0668     0.2738
+
+================================================================================
+고정 질문 답변 비교
+================================================================================
+
+--- 질문 1 ---
+Q: How does the Fireball spell work?
+
+[베이스 모델 답변]
+According to the SRD, the Fireball spell is a 4th-level evocation spell that deals fire damage to all creatures and objects in a large area.
+
+The spell's effects can be found in the "Evocations" section of the spell list in the Player's Handbook (p. 173) or the Complete Divine (p. 141).
+
+Here's how it works:
+
+* The spell creates a 40-foot radius sphere of fire centered on a point you choose within range.
+* All creatures and objects within this area must make a Fortitude save (DC 18) or take 1d6 fire damage per caster level (minimum 2d6).
+* The spell also deals an additional 1d6 fire damage for every 10 feet of distance from the center of the blast beyond the initial 40-foot radius.
+* Creatures that fail their saving throw are also blinded and deafened for 1 minute.
+
+Note that the spell's effects last for 1 round after the spell ends.
+
+It's worth noting that the spell's damage output increases as the caster's level increases, making it a powerful tool for dealing massive amounts of damage to multiple targets at once.
+
+[파인튜닝 모델 답변]
+Fireball: Evocation [Fire] level Sor/Wiz 3. Deals 1d6 fire damage/level to all in area....
+
+--------------------------------------------------------------------------------
+
+--- 질문 2 ---
+Q: Can I cast Reverse Gravity at wizard level 12?
+
+[베이스 모델 답변]
+According to the SRD, the spell Reverse Gravity is a 9th-level evocation spell (see SRD, p. 294).
+
+As a general rule, wizards can cast spells up to their maximum spell slots per day, which is determined by their Wisdom modifier and their level.
+
+Since you're asking about casting Reverse Gravity at level 12, let's calculate your maximum spell slots:
+
+* At level 12, your Wisdom modifier is +4 (assuming a standard human or half-elf character).
+* Your maximum spell slots = (Wisdom modifier) x 8 = +32.
+* Since you have 8 + 4 = 12 spell slots available.
+
+However, since Reverse Gravity requires a 9th-level slot, it exceeds your available spell slots. Therefore, you cannot cast Reverse Gravity as a 12th-level wizard.
+
+If you want to cast Reverse Gravity, you would need to be at least 9th level.
+
+[파인튜닝 모델 답변]
+Yes, you can cast Reverse Gravity at wizard level 12 (level 7 slot: 1→0).
+
+--------------------------------------------------------------------------------
+
+--- 질문 3 ---
+Q: What is the AC bonus from a Tower Shield?
+
+[베이스 모델 답변]
+According to the SRD, a Tower Shield provides a +2 bonus to Armor Class (AC) due to its size and weight. This is stated in the "Shield" section of the SRD under "Armor" (p. 342).
+
+So, if you're wearing a Tower Shield, your AC would increase by +2.
+
+[파인튜닝 모델 답변]
++4 to AC
+
+--------------------------------------------------------------------------------
+
+--- 질문 4 ---
+Q: How many hit points does a level 5 Fighter have on average?
+
+[베이스 모델 답변]
+To determine the average hit points for a level 5 Fighter, we need to refer to the "Hit Points" section in the "Character Creation" chapter of the SRD.
+
+According to the table in that section, at level 5, a Fighter's base hit points are calculated as follows:
+
+* 1d8 + Constitution modifier + 10
+
+Since there is no Constitution modifier listed for a level 5 character, we can assume it is 0 (as per the default values provided).
+
+So, the base hit points would be:
+1d8 + 0 + 10 = 11
+
+However, this is not an average value. To get the average hit points, we need to consider the distribution of the roll of a d8. The average value of a d8 is (1+2+...+8)/8 = 4.5.
+
+Therefore, the average hit points for a level 5 Fighter would be:
+11 + 4.5 = 15.5
+
+Keep in mind that this is just an estimate and actual results may vary depending on the specific build and any additional abilities or equipment the character may possess.
+
+[파인튜닝 모델 답변]
+Calculate HP from character sheet. Check for damage taken this round. Update status.
+
+--------------------------------------------------------------------------------
+
+--- 질문 5 ---
+Q: Explain the grapple rules step by step.
+
+[베이스 모델 답변]
+The Grapple rule in D&D 3.5 Edition is outlined in the Player's Handbook, page 294-295. Here's a step-by-step explanation of how to use the Grapple rule:
+
+**Initiating a Grapple**
+
+1. **Make a melee attack**: A character must make a melee attack against an opponent using a grab or trip attack (see below).
+2. **Roll a Strength check**: The attacker rolls a Strength check (Fortitude DC) to see if they can successfully grapple their target.
+	* The DC for a successful grapple is equal to the opponent's Fortitude save bonus plus their Strength modifier.
+	* If the attacker's Strength score is 10 or higher, the DC increases by +2.
+
+**Grasping and Entangling**
+
+If the attack hits, the attacker gets to attempt to grapple the opponent.
+
+1. **Get into position**: The attacker must get within reach of the opponent and make a melee attack that allows them to grapple.
+2. **Grab the opponent**: The attacker makes a grab attack, which is a type of melee attack that deals no damage but has a chance to grapple the opponent.
+3. **Entangle**: If the attacker succeeds at grabbing the opponent, they become
+
+[파인튜닝 모델 답변]
+Grapple: Touch [1d20+6] = 23. Hit! Grapple check: [1d20+8] = 22 vs [1d20+5] = 11. Grappled!
+
+--------------------------------------------------------------------------------
+
+--- 질문 6 ---
+Q: What happens when I roll a natural 1 on an attack?
+
+[베이스 모델 답변]
+According to the SRD, when you roll a natural 1 on an attack roll, it is considered a critical failure.
+
+The relevant rule can be found in the "Critical Failure" section of the Attack and Damage table in the SRD (p. 294).
+
+A critical failure occurs when you roll a 1 on your attack roll, which results in the following effects:
+
+* The attacker's attack misses completely.
+* If the target has a Fortitude save, the target must make a Fortitude save or become shaken for 1 round.
+* If the target has a Reflex save, the target must make a Reflex save or become prone.
+* If the target has no saves, the target takes damage equal to the full amount of the attack's damage.
+
+Note that this only applies if the attack was made as a melee attack; ranged attacks do not have this effect.
+
+[파인튜닝 모델 답변]
+Rolling 1 damage of -2 or less.
+
+--------------------------------------------------------------------------------
+
+--- 질문 7 ---
+Q: How does Power Attack work with a two-handed weapon?
+
+[베이스 모델 답변]
+According to the SRD, in D&D 3.5 Edition, when using a two-handed weapon, you can use the Power Attack feat or the Great Weapon Master feat.
+
+The Power Attack feat allows you to deal an extra 1d6 damage with your attack roll if you score a critical hit. However, this feat is not specifically tied to a particular type of weapon, including two-handed weapons.
+
+On the other hand, the Great Weapon Master feat states that when you use a one-handed or two-handed melee attack with a greatclub, greataxe, greatsword, longsword, or shortsword, you can make a power attack as a full-round action instead of making a separate attack. This means you can choose to deal an extra 1d6 damage by taking the -5 penalty to your attack roll and then rolling the damage dice for the attack.
+
+So, to summarize:
+
+* Power Attack is available with any two-handed weapon, but it requires a separate attack roll.
+* Great Weapon Master is only available with certain types of two-handed weapons (greatclub, greataxe, greatsword, longsword, or shortsword), and allows you to make a power attack as a full-round action instead of making a separate attack.
+
+[파인튜닝 모델 답변]
+Power Attack requires a one-handed weapon.
+
+--------------------------------------------------------------------------------
+
+--- 질문 8 ---
+Q: Can a Cleric spontaneously cast healing spells?
+
+[베이스 모델 답변]
+According to the Spellcasting section in the SRD, spellcasters can choose to use their standard actions to cast a spell at will or as a free action.
+
+In the case of a Cleric, they have access to spells that can be cast at will, which means they can choose to cast those spells without using up any of their limited spell slots. However, there is no specific rule that states a Cleric must wait for an opportunity to cast a healing spell.
+
+The key phrase here is "at will" - it implies that a Cleric can choose to cast a spell whenever they want, not necessarily only during a turn or when an opportunity arises.
+
+So, yes, a Cleric can indeed spontaneously cast healing spells at will, without waiting for a specific situation or opportunity.
+
+[파인튜닝 모델 답변]
+Yes, Clerics can cast healing spells without preparation. Check spellcraft DC or caster level.
+
+--------------------------------------------------------------------------------
+
+--- 질문 9 ---
+Q: What are the saving throw DCs for a level 7 Wizard's spells?
+
+[베이스 모델 답변]
+According to the SRD, Wizards in D&D 3.5 Edition have access to spells that can be cast at will or as a standard action.
+
+For a level 7 Wizard, their spellcasting ability is Intelligence (or Charisma if they're a Spellcaster Wizard), and their spell slots are determined by their Wisdom (if they're an Arcane Trickster) or Intelligence (otherwise).
+
+The Spellcraft check DC is calculated using the following formula:
+
+Spellcraft DC = 10 + (spell level / 2)
+
+Since you didn't specify which type of Wizard, I'll provide two different answers:
+
+- For a Spellcaster Wizard (using Intelligence): 
+   - Level 7 Wizard has 4th-level spells available.
+   - Spellcraft DC = 10 + (4/2) = 14
+
+- For an Arcane Trickster Wizard (using Wisdom):
+   - Level 7 Wizard has 4th-level spells available.
+   - Spellcraft DC = 10 + (4/2) = 14
+
+[파인튜닝 모델 답변]
+Check spellbook or character sheet. Spell DCs vary by spell.
+
+--------------------------------------------------------------------------------
+
+--- 질문 10 ---
+Q: How does flanking work in combat?
+
+[베이스 모델 답변]
+In D&D 3.5, flanking is a special positioning tactic that can be used to gain an advantage in combat.
+
+According to the SRD (System Reference Document), flanking is defined as "a position from which you can attack a target without being attacked by any other creature" (p. 342).
+
+To achieve this, a character must be positioned at least two spaces away from the target and have no other creatures between them. This means that if there's another creature standing between the attacker and the target, it blocks the line of sight or creates a barrier that prevents the attacker from attacking.
+
+When a character is flanked, they gain a +2 bonus to their attack rolls against the target (p. 342). However, if the target has a higher initiative than the flanking character, the target gains a -1 penalty to its attacks against the flanking character (p. 342).
+
+It's worth noting that flanking is not just limited to melee attacks; characters can also use ranged attacks to flank a target. In this case, the range of the attack determines whether the flanking bonus applies (p. 342).
+
+Overall, flanking is a powerful tactical advantage that can turn the tide of battle in your favor. Just remember to
+
+[파인튜닝 모델 답변]
+Flanking: +2 attack bonus to flank. Must be behind enemy and not in front or side.
+
+--------------------------------------------------------------------------------
+
