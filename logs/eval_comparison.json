@@ -1,5 +1,5 @@
 {
-  "eval_timestamp": "2026-03-05T14:33:35.090049",
+  "eval_timestamp": "2026-03-09T12:24:08.630903",
   "config": {
     "base_model": "unsloth/Llama-3.2-3B-Instruct",
     "finetuned_model": "models/sft-dnd-lora",
@@ -10,78 +10,323 @@
   "auto_eval_metrics": {
     "num_samples": 50,
     "base_model": {
-      "avg_keyword_match_rate": 0.66,
+      "avg_keyword_match_rate": 0.6733,
       "empty_response_rate": 0.0,
       "repetitive_response_rate": 0.0,
-      "avg_dnd_term_density": 0.0668
+      "avg_dnd_term_density": 0.0672,
+      "avg_token_f1": 0.031,
+      "avg_length_ratio": 17.4608
     },
     "finetuned_model": {
-      "avg_keyword_match_rate": 0.98,
+      "avg_keyword_match_rate": 0.9833,
       "empty_response_rate": 0.0,
       "repetitive_response_rate": 0.0,
-      "avg_dnd_term_density": 0.2738
+      "avg_dnd_term_density": 0.2738,
+      "avg_token_f1": 0.7215,
+      "avg_length_ratio": 1.0104
+    },
+    "category_summary": {
+      "general_rules": {
+        "count": 36,
+        "avg_token_f1": 0.739275109608647,
+        "avg_length_ratio": 1.0136609147025812,
+        "format_match_rate": 1.0
+      },
+      "action_resolution": {
+        "count": 11,
+        "avg_token_f1": 0.6652523868198925,
+        "avg_length_ratio": 1.0024793388429751,
+        "format_match_rate": 1.0
+      },
+      "spell_magic": {
+        "count": 2,
+        "avg_token_f1": 0.7857142857142857,
+        "avg_length_ratio": 1.0,
+        "format_match_rate": 1.0
+      },
+      "combat_rules": {
+        "count": 1,
+        "avg_token_f1": 0.5714285714285714,
+        "avg_length_ratio": 1.0,
+        "format_match_rate": 1.0
+      }
     }
   },
   "fixed_question_results": [
     {
       "question_num": 1,
-      "question": "How does the Fireball spell work?",
-      "base_answer": "According to the SRD, the Fireball spell is a 4th-level evocation spell that deals fire damage to all creatures and objects in a large area.\n\nThe spell's effects can be found in the \"Evocations\" section of the spell list in the Player's Handbook (p. 173) or the Complete Divine (p. 141).\n\nHere's how it works:\n\n* The spell creates a 40-foot radius sphere of fire centered on a point you choose within range.\n* All creatures and objects within this area must make a Fortitude save (DC 18) or take 1d6 fire damage per caster level (minimum 2d6).\n* The spell also deals an additional 1d6 fire damage for every 10 feet of distance from the center of the blast beyond the initial 40-foot radius.\n* Creatures that fail their saving throw are also blinded and deafened for 1 minute.\n\nNote that the spell's effects last for 1 round after the spell ends.\n\nIt's worth noting that the spell's damage output increases as the caster's level increases, making it a powerful tool for dealing massive amounts of damage to multiple targets at once.",
-      "finetuned_answer": "Fireball: Evocation [Fire] level Sor/Wiz 3. Deals 1d6 fire damage/level to all in area...."
+      "question": "I attack the goblin with my longsword. How do I resolve this?",
+      "base_answer": "To resolve your attack, you'll need to follow these steps:\n\n1. **Roll an Attack Roll**: First, roll a d20 and add your Attack bonus, which is determined by your Strength modifier (+0 in your case) and your proficiency bonus (which is +2 for a proficient Longsword wielder like yourself).\n\n   The total result of this roll will be your attack roll.\n\n2. **Check the Goblin's Armor Class (AC)**: Look up the goblin's AC in its stat block or consult with your Dungeon Master (DM). For a typical goblin, their AC would likely be around 11.\n\n3. **Compare the Rolls**: If your attack roll equals or exceeds the goblin's AC, you hit. Otherwise, you miss.\n\n4. **Deal Damage**: If you hit, you then deal damage equal to 1d8+2 (the damage listed for a Longsword in the SRD).\n\nPlease note that there might be additional factors at play, such as any special abilities or effects the DM has set up for the encounter. Be sure to clarify with your DM if you're unsure about anything.",
+      "finetuned_answer": "Attack: [1d20+5] = 23 vs AC 16. Hit! Damage: [1d8+3] = 7 slashing.",
+      "detected_format": "dice_roll",
+      "auto_category": "action_resolution",
+      "expected_category": "action_resolution",
+      "expected_format": "dice_roll",
+      "format_match": true
     },
     {
       "question_num": 2,
-      "question": "Can I cast Reverse Gravity at wizard level 12?",
-      "base_answer": "According to the SRD, the spell Reverse Gravity is a 9th-level evocation spell (see SRD, p. 294).\n\nAs a general rule, wizards can cast spells up to their maximum spell slots per day, which is determined by their Wisdom modifier and their level.\n\nSince you're asking about casting Reverse Gravity at level 12, let's calculate your maximum spell slots:\n\n* At level 12, your Wisdom modifier is +4 (assuming a standard human or half-elf character).\n* Your maximum spell slots = (Wisdom modifier) x 8 = +32.\n* Since you have 8 + 4 = 12 spell slots available.\n\nHowever, since Reverse Gravity requires a 9th-level slot, it exceeds your available spell slots. Therefore, you cannot cast Reverse Gravity as a 12th-level wizard.\n\nIf you want to cast Reverse Gravity, you would need to be at least 9th level.",
-      "finetuned_answer": "Yes, you can cast Reverse Gravity at wizard level 12 (level 7 slot: 1→0)."
+      "question": "I cast Magic Missile at the enemy mage. What happens?",
+      "base_answer": "According to the SRD, when you cast Magic Missile (PHB p. 272), it shoots three missiles of magical force at your target.\n\nThe spell's effects depend on the number of targets hit:\n\n* If you hit one target, that target takes 1d4+1 force damage.\n* If you hit two or more targets, each target takes 1d4+1 force damage.\n\nSince you mentioned you cast Magic Missile at an enemy mage, let's assume you hit them once. The enemy mage would take 1d4+1 force damage from the missile.\n\nPlease note that this is just the initial effect. There may be additional effects depending on the situation and any other factors present in the game.",
+      "finetuned_answer": "Range: Medium, Duration: Instantaneous",
+      "detected_format": "general",
+      "auto_category": "action_resolution",
+      "expected_category": "action_resolution",
+      "expected_format": "dice_roll",
+      "format_match": false
     },
     {
       "question_num": 3,
-      "question": "What is the AC bonus from a Tower Shield?",
-      "base_answer": "According to the SRD, a Tower Shield provides a +2 bonus to Armor Class (AC) due to its size and weight. This is stated in the \"Shield\" section of the SRD under \"Armor\" (p. 342).\n\nSo, if you're wearing a Tower Shield, your AC would increase by +2.",
-      "finetuned_answer": "+4 to AC"
+      "question": "I try to pick the lock on the treasure chest. What do I roll?",
+      "base_answer": "To determine if you successfully pick the lock, you'll need to make an Intelligence (Disable Device) check.\n\nAccording to the SRD (p. 294), the Disable Device skill is used for tasks such as picking locks, disarming traps, and repairing devices. The DC (Difficulty Class) of the task is determined by the DM.\n\nPlease provide me with the DC for this particular lock, or I can help you generate one if needed. Additionally, please let me know what your character's Intelligence modifier and any relevant skills or tools they possess that might affect the check.",
+      "finetuned_answer": "Open Lock: [1d20+8] = 17 vs DC 18. Failed.",
+      "detected_format": "dice_roll",
+      "auto_category": "action_resolution",
+      "expected_category": "action_resolution",
+      "expected_format": "dice_roll",
+      "format_match": true
     },
     {
       "question_num": 4,
-      "question": "How many hit points does a level 5 Fighter have on average?",
-      "base_answer": "To determine the average hit points for a level 5 Fighter, we need to refer to the \"Hit Points\" section in the \"Character Creation\" chapter of the SRD.\n\nAccording to the table in that section, at level 5, a Fighter's base hit points are calculated as follows:\n\n* 1d8 + Constitution modifier + 10\n\nSince there is no Constitution modifier listed for a level 5 character, we can assume it is 0 (as per the default values provided).\n\nSo, the base hit points would be:\n1d8 + 0 + 10 = 11\n\nHowever, this is not an average value. To get the average hit points, we need to consider the distribution of the roll of a d8. The average value of a d8 is (1+2+...+8)/8 = 4.5.\n\nTherefore, the average hit points for a level 5 Fighter would be:\n11 + 4.5 = 15.5\n\nKeep in mind that this is just an estimate and actual results may vary depending on the specific build and any additional abilities or equipment the character may possess.",
-      "finetuned_answer": "Calculate HP from character sheet. Check for damage taken this round. Update status."
+      "question": "I attempt to grapple the orc. How does this work?",
+      "base_answer": "To determine if you successfully grapple an orc, we'll need to check your Grapple check.\n\nAccording to the SRD (p. 342), to grapple a creature, you must make a Strength (Athletics) check against its grappled opponent's Reflex save. The DC for this check is equal to the opponent's Fortitude save bonus plus their Strength modifier.\n\nIn your case, since you're trying to grapple an orc, let's assume it has a Fortitude save bonus and a Strength modifier. If I had that information, I could give you a more precise answer.\n\nHowever, without knowing those values, I can tell you that you'll need to add your Strength modifier to your Athletics check to determine if you succeed or fail. A successful check will allow you to grapple the orc, while a failed check will result in nothing happening.\n\nKeep in mind that grappled creatures have limited movement options, so even if you don't succeed initially, you may still be able to grapple them later if they try to move away from you.\n\nIf you'd like to proceed, please provide me with the orc's Fortitude save bonus and Strength modifier, and I can help you calculate your Athletics check.",
+      "finetuned_answer": "Make touch attack, then STR check vs opponent's STR or BAB + size modifier. If successful, grab and hold.",
+      "detected_format": "rule_citation",
+      "auto_category": "action_resolution",
+      "expected_category": "action_resolution",
+      "expected_format": "dice_roll",
+      "format_match": false
     },
     {
       "question_num": 5,
-      "question": "Explain the grapple rules step by step.",
-      "base_answer": "The Grapple rule in D&D 3.5 Edition is outlined in the Player's Handbook, page 294-295. Here's a step-by-step explanation of how to use the Grapple rule:\n\n**Initiating a Grapple**\n\n1. **Make a melee attack**: A character must make a melee attack against an opponent using a grab or trip attack (see below).\n2. **Roll a Strength check**: The attacker rolls a Strength check (Fortitude DC) to see if they can successfully grapple their target.\n\t* The DC for a successful grapple is equal to the opponent's Fortitude save bonus plus their Strength modifier.\n\t* If the attacker's Strength score is 10 or higher, the DC increases by +2.\n\n**Grasping and Entangling**\n\nIf the attack hits, the attacker gets to attempt to grapple the opponent.\n\n1. **Get into position**: The attacker must get within reach of the opponent and make a melee attack that allows them to grapple.\n2. **Grab the opponent**: The attacker makes a grab attack, which is a type of melee attack that deals no damage but has a chance to grapple the opponent.\n3. **Entangle**: If the attacker succeeds at grabbing the opponent, they become",
-      "finetuned_answer": "Grapple: Touch [1d20+6] = 23. Hit! Grapple check: [1d20+8] = 22 vs [1d20+5] = 11. Grappled!"
+      "question": "I check for traps in the corridor. What skill do I use and what do I roll?",
+      "base_answer": "To check for traps, you would use your Perception skill.\n\nAccording to the SRD (Section 4: Skills), the Perception skill is used to detect hidden or concealed objects, including traps. \n\nWhen checking for traps, you make a Perception check using your Wisdom modifier (+0) and adding your Perception bonus (which is equal to your Wisdom modifier if you have no other bonuses).\n\nThe DC (Difficulty Class) of the trap will determine how successful your Perception check is. If the result equals or exceeds the DC, you succeed; otherwise, you trigger the trap.\n\nPlease let me know the DC of the trap you're trying to detect, and I can help you calculate the required Perception check.",
+      "finetuned_answer": "Search for traps: [1d20+8] = 17 vs DC 16. Success!",
+      "detected_format": "dice_roll",
+      "auto_category": "general_rules",
+      "expected_category": "action_resolution",
+      "expected_format": "dice_roll",
+      "format_match": true
     },
     {
       "question_num": 6,
-      "question": "What happens when I roll a natural 1 on an attack?",
-      "base_answer": "According to the SRD, when you roll a natural 1 on an attack roll, it is considered a critical failure.\n\nThe relevant rule can be found in the \"Critical Failure\" section of the Attack and Damage table in the SRD (p. 294).\n\nA critical failure occurs when you roll a 1 on your attack roll, which results in the following effects:\n\n* The attacker's attack misses completely.\n* If the target has a Fortitude save, the target must make a Fortitude save or become shaken for 1 round.\n* If the target has a Reflex save, the target must make a Reflex save or become prone.\n* If the target has no saves, the target takes damage equal to the full amount of the attack's damage.\n\nNote that this only applies if the attack was made as a melee attack; ranged attacks do not have this effect.",
-      "finetuned_answer": "Rolling 1 damage of -2 or less."
+      "question": "I attack with my shortbow from 60 feet away. Are there any penalties?",
+      "base_answer": "According to the SRD, when attacking with a ranged weapon like your shortbow, you must make a ranged attack roll.\n\nThe SRD states that \"When making a ranged attack, you must make a ranged attack roll\" (p. 342).\n\nSince you're attacking from 60 feet away, which is within range for a long-range attack, you don't incur any penalty due to distance. However, if you were attacking at closer range (less than 30 feet), you would need to add the Short Range Penalty (-10) to your attack roll.\n\nSo, in this case, no penalty applies. Roll your attack roll!",
+      "finetuned_answer": "Attack vs flat-footed AC. Check damage if hit.",
+      "detected_format": "general",
+      "auto_category": "action_resolution",
+      "expected_category": "action_resolution",
+      "expected_format": "dice_roll",
+      "format_match": false
     },
     {
       "question_num": 7,
-      "question": "How does Power Attack work with a two-handed weapon?",
-      "base_answer": "According to the SRD, in D&D 3.5 Edition, when using a two-handed weapon, you can use the Power Attack feat or the Great Weapon Master feat.\n\nThe Power Attack feat allows you to deal an extra 1d6 damage with your attack roll if you score a critical hit. However, this feat is not specifically tied to a particular type of weapon, including two-handed weapons.\n\nOn the other hand, the Great Weapon Master feat states that when you use a one-handed or two-handed melee attack with a greatclub, greataxe, greatsword, longsword, or shortsword, you can make a power attack as a full-round action instead of making a separate attack. This means you can choose to deal an extra 1d6 damage by taking the -5 penalty to your attack roll and then rolling the damage dice for the attack.\n\nSo, to summarize:\n\n* Power Attack is available with any two-handed weapon, but it requires a separate attack roll.\n* Great Weapon Master is only available with certain types of two-handed weapons (greatclub, greataxe, greatsword, longsword, or shortsword), and allows you to make a power attack as a full-round action instead of making a separate attack.",
-      "finetuned_answer": "Power Attack requires a one-handed weapon."
+      "question": "I try to disarm the skeleton using my flail. How do I resolve this?",
+      "base_answer": "To determine if you successfully disarm the skeleton, we'll need to check your Disarm skill and the skeleton's Fortitude save.\n\nAccording to the SRD (p. 342), the Disarm skill is a melee attack that can be used to disarm an opponent. The DC for disarming a creature is determined by its Dexterity modifier plus its armor class (AC).\n\nSince you're trying to disarm a skeleton, which has no armor class (since it's unarmored), we'll use its Dexterity modifier as the DC. However, since skeletons have a Dexterity bonus of +2 (p. 346), we'll add that to their Dexterity modifier.\n\nLet's assume your Disarm check is made against the skeleton's Dexterity modifier (+2) + 0 (no armor class) = +2.\n\nNow, roll a d20 and add your Disarm skill modifier (which isn't specified in the question, so let's assume it's +5, a typical value for a skilled character). \n\nRolling a d20 for you... *rolls* 14.\n\nAdding your Disarm skill modifier (+5) to the roll gives us 19.\n\nThe total result is 19. Since 19 is greater than the DC of +2",
+      "finetuned_answer": "Attack roll vs skeleton's AC. If successful, damage and opponent cannot grapple. Roll damage if attack hits.",
+      "detected_format": "general",
+      "auto_category": "action_resolution",
+      "expected_category": "action_resolution",
+      "expected_format": "dice_roll",
+      "format_match": false
     },
     {
       "question_num": 8,
-      "question": "Can a Cleric spontaneously cast healing spells?",
-      "base_answer": "According to the Spellcasting section in the SRD, spellcasters can choose to use their standard actions to cast a spell at will or as a free action.\n\nIn the case of a Cleric, they have access to spells that can be cast at will, which means they can choose to cast those spells without using up any of their limited spell slots. However, there is no specific rule that states a Cleric must wait for an opportunity to cast a healing spell.\n\nThe key phrase here is \"at will\" - it implies that a Cleric can choose to cast a spell whenever they want, not necessarily only during a turn or when an opportunity arises.\n\nSo, yes, a Cleric can indeed spontaneously cast healing spells at will, without waiting for a specific situation or opportunity.",
-      "finetuned_answer": "Yes, Clerics can cast healing spells without preparation. Check spellcraft DC or caster level."
+      "question": "What are the components required to cast Fireball?",
+      "base_answer": "To cast Fireball, you need:\n\n- A spell slot of 4th level or higher.\n- The Spellcraft feat is not required for this spell.\n\nThe spell requires no other components.",
+      "finetuned_answer": "Fireball requires: Spellbook, Flame, and a clear area for the fireball to spread.",
+      "detected_format": "general",
+      "auto_category": "general_rules",
+      "expected_category": "spell_magic",
+      "expected_format": "rule_citation",
+      "format_match": false
     },
     {
       "question_num": 9,
-      "question": "What are the saving throw DCs for a level 7 Wizard's spells?",
-      "base_answer": "According to the SRD, Wizards in D&D 3.5 Edition have access to spells that can be cast at will or as a standard action.\n\nFor a level 7 Wizard, their spellcasting ability is Intelligence (or Charisma if they're a Spellcaster Wizard), and their spell slots are determined by their Wisdom (if they're an Arcane Trickster) or Intelligence (otherwise).\n\nThe Spellcraft check DC is calculated using the following formula:\n\nSpellcraft DC = 10 + (spell level / 2)\n\nSince you didn't specify which type of Wizard, I'll provide two different answers:\n\n- For a Spellcaster Wizard (using Intelligence): \n   - Level 7 Wizard has 4th-level spells available.\n   - Spellcraft DC = 10 + (4/2) = 14\n\n- For an Arcane Trickster Wizard (using Wisdom):\n   - Level 7 Wizard has 4th-level spells available.\n   - Spellcraft DC = 10 + (4/2) = 14",
-      "finetuned_answer": "Check spellbook or character sheet. Spell DCs vary by spell."
+      "question": "Can a level 3 Wizard cast 2nd-level spells? How many per day?",
+      "base_answer": "According to the Spellcasting section in the SRD, Wizards can cast spells from spell slots that match their level.\n\nA Wizard's spell slots are determined by their class and level. A Wizard's spell slots are calculated as follows:\n\n* At each level, a Wizard gains additional spell slots equal to their Intelligence modifier (or Wisdom for some classes) + their level.\n\nFor example, if a Wizard has an Intelligence score of 10 (+0) and is level 3, they gain 1 additional spell slot at level 3, making their total spell slots at level 3 equal to 4 (their original 1st-level spell slot plus 3 new 1st-level spell slots).\n\nSince a 2nd-level spell requires a 2nd-level spell slot, a level 3 Wizard would not have enough spell slots to cast a 2nd-level spell.\n\nHowever, a Wizard can cast 1st-level spells up to their maximum number of spell slots available. \n\nSo, a level 3 Wizard can cast 4 1st-level spells per day.",
+      "finetuned_answer": "Yes, a level 3 Wizard can cast 2nd-level spells. They have 4 spell slots for 2nd-level and 1st-level spells.",
+      "detected_format": "rule_citation",
+      "auto_category": "character",
+      "expected_category": "spell_magic",
+      "expected_format": "rule_citation",
+      "format_match": true
     },
     {
       "question_num": 10,
-      "question": "How does flanking work in combat?",
-      "base_answer": "In D&D 3.5, flanking is a special positioning tactic that can be used to gain an advantage in combat.\n\nAccording to the SRD (System Reference Document), flanking is defined as \"a position from which you can attack a target without being attacked by any other creature\" (p. 342).\n\nTo achieve this, a character must be positioned at least two spaces away from the target and have no other creatures between them. This means that if there's another creature standing between the attacker and the target, it blocks the line of sight or creates a barrier that prevents the attacker from attacking.\n\nWhen a character is flanked, they gain a +2 bonus to their attack rolls against the target (p. 342). However, if the target has a higher initiative than the flanking character, the target gains a -1 penalty to its attacks against the flanking character (p. 342).\n\nIt's worth noting that flanking is not just limited to melee attacks; characters can also use ranged attacks to flank a target. In this case, the range of the attack determines whether the flanking bonus applies (p. 342).\n\nOverall, flanking is a powerful tactical advantage that can turn the tide of battle in your favor. Just remember to",
-      "finetuned_answer": "Flanking: +2 attack bonus to flank. Must be behind enemy and not in front or side."
+      "question": "How does spell resistance work when I cast a spell on a creature with SR?",
+      "base_answer": "According to the Spell Resistance (SR) rule in the SRD, when you attempt to cast a spell on a creature with Spell Resistance (SR), the target's Spell Resistance score is compared to your Spellcasting Ability modifier plus the spell's Spell Save DC.\n\nThe Spell Save DC is calculated as follows:\n\nSpell Save DC = Spellcasting Ability modifier + Spell Point Value of the spell\n\nIf the result equals or exceeds the target's Spell Resistance score, the target succeeds on the saving throw and the spell has no effect. If the result is lower than the target's Spell Resistance score, the target fails the saving throw and the spell has its normal effects.\n\nFor example, if you're casting a 10th-level evocation spell with a Spell Save DC of +15 and the target has an SR of 18, they would succeed on the saving throw because their Spell Resistance score (18) is higher than the Spell Save DC (+15).\n\nKeep in mind that some spells may have additional requirements or exceptions for Spell Resistance, so always check the spell's description for more information.",
+      "finetuned_answer": "Spell resistance (SR) negates spell effects. Roll d20 + caster level vs DC 15. Success = spell takes effect, failure = spell fails or has no effect.",
+      "detected_format": "dice_roll",
+      "auto_category": "spell_magic",
+      "expected_category": "spell_magic",
+      "expected_format": "dice_roll",
+      "format_match": true
+    },
+    {
+      "question_num": 11,
+      "question": "What happens if I cast a spell with a somatic component while holding a shield?",
+      "base_answer": "According to the Somatic Component Rules (p. 342 of the SRD), a spell's somatic component is performed by making gestures, movements, or other physical actions that help focus your will and connect you to the magic.\n\nHowever, if you're holding a shield while casting a spell with a somatic component, it can interfere with your ability to perform those gestures. The Shield Proficiency Bonus (p. 343) states that \"A character who wears armor or wields a shield must make a Concentration check to maintain concentration.\" \n\nIf you attempt to cast a spell with a somatic component while wearing armor or wielding a shield, you'll need to make a Concentration check to avoid dropping your shield or losing control of it. If you fail this check, you drop your shield and lose any advantage from wearing it for the duration of the spell.\n\nSo, in summary, casting a spell with a somatic component while holding a shield requires a successful Concentration check to maintain control of both the shield and the spellcasting.",
+      "finetuned_answer": "Somatic casting requires free hand. Cannot hold shield and cast at same time.",
+      "detected_format": "general",
+      "auto_category": "spell_magic",
+      "expected_category": "spell_magic",
+      "expected_format": "rule_citation",
+      "format_match": false
+    },
+    {
+      "question_num": 12,
+      "question": "How does counterspelling work? What action does it require?",
+      "base_answer": "According to the Spellcraft section in the SRD (Section 7, page 283), Counterspell is a spell that allows you to neutralize a spell already cast by another creature.\n\nTo cast Counterspell, you must make a Spellcraft check against the caster of the original spell. The DC for this check is equal to the caster's Spellcraft skill plus their Intelligence modifier.\n\nThe Spellcraft check is an opposed check, meaning that both you and the caster attempt to outdo each other. If your Spellcraft check equals or exceeds the caster's Spellcraft check, the spell is countered, and its effects are negated.\n\nNote that Counterspell only affects spells, not incantations or other magical effects. It also doesn't affect the caster's own spells or abilities.",
+      "finetuned_answer": "counterspelling: Abjuration spell. Range: Close (25 ft. + 5 ft./2 levels). You can cast this spell to counter a spell that you know....",
+      "detected_format": "rule_citation",
+      "auto_category": "general_rules",
+      "expected_category": "spell_magic",
+      "expected_format": "rule_citation",
+      "format_match": true
+    },
+    {
+      "question_num": 13,
+      "question": "Explain how attacks of opportunity are triggered and resolved.",
+      "base_answer": "In D&D 3.5 Edition, an attack of opportunity is triggered when a character takes any action that prevents another creature from taking its turn in combat.\n\n**Triggering an Attack of Opportunity**\n\nAn attack of opportunity can be triggered by several actions:\n\n1. **Moving**: A character must move more than 10 feet to take an attack of opportunity.\n2. **Attacking**: A character must make an attack against a creature that has already taken its turn.\n3. **Using an ability or skill**: A character must use an ability or skill that requires a full-round action, such as casting a spell or using a special ability.\n4. **Taking damage**: A character must take damage, which can trigger an attack of opportunity if they have the ability to do so.\n\n**Resolving an Attack of Opportunity**\n\nWhen a character triggers an attack of opportunity, they can choose to make an attack against the creature that prevented them from taking their turn. The attacker must meet the normal requirements for making an attack, including having the necessary attack bonus and meeting any other relevant conditions.\n\nThe attacker rolls their attack roll and adds their attack bonus to determine if they hit. If they hit, the target must also make a Fortitude save (or Reflex save, depending on the type",
+      "finetuned_answer": "Attacks of Opportunity: Triggered by movement into enemy space, concentration broken, or items dropped. Resolved as opposed attack rolls.",
+      "detected_format": "general",
+      "auto_category": "general_rules",
+      "expected_category": "combat_rules",
+      "expected_format": "rule_citation",
+      "format_match": false
+    },
+    {
+      "question_num": 14,
+      "question": "How does initiative work at the start of combat?",
+      "base_answer": "According to the SRD, Initiative is determined by rolling a d20 and adding your Dexterity modifier to the roll.\n\nInitiative is used to determine the order in which creatures take their turns during combat. The creature with the highest total initiative value goes first, followed by the next highest, and so on.\n\nThe formula for calculating initiative is:\n\nInitiative = d20 + Dexterity modifier\n\nFor example, if a character has a Dexterity score of 16 and rolls a 14 on their initiative roll, their initiative would be 30 (14 + 16).\n\nIt's worth noting that some classes or abilities may have special rules regarding initiative, such as the \"Fast\" feat, which allows a character to act before others even if they don't have higher initiative. However, these exceptions are not part of the standard initiative calculation.\n\nSource: SRD, p. 284-285",
+      "finetuned_answer": "Initiative: Roll 1d20 + BAB + AC. Highest wins.",
+      "detected_format": "dice_roll",
+      "auto_category": "combat_rules",
+      "expected_category": "combat_rules",
+      "expected_format": "dice_roll",
+      "format_match": true
+    },
+    {
+      "question_num": 15,
+      "question": "What is the difference between a full attack and a standard attack action?",
+      "base_answer": "According to the SRD, in D&D 3.5 Edition, an attack can be either a standard attack or a full attack.\n\nA **standard attack** is made as a single action, using one of your attacks per round. This is described in the \"Attack\" section of the SRD (p. 294).\n\nOn the other hand, a **full attack** is made as a full-round action, allowing you to make multiple attacks in a single turn. A full attack is also known as a \"multiple attack\" or \"extended attack\". The rules for full attacks are detailed in the \"Full Attack\" section of the SRD (p. 295).\n\nTo make a full attack, you must have the ability to do so, which is determined by your class's abilities and feats. Some classes, like rogues, can make full attacks, while others cannot. Additionally, some characters may need to take a move action or another type of action before making a full attack.\n\nIn summary, a standard attack is a single attack made during a single action, while a full attack is a multi-attack that requires a full-round action.",
+      "finetuned_answer": "One standard, one full. One standard = 1 attack + 2 AC bonus.",
+      "detected_format": "rule_citation",
+      "auto_category": "combat_rules",
+      "expected_category": "combat_rules",
+      "expected_format": "rule_citation",
+      "format_match": true
+    },
+    {
+      "question_num": 16,
+      "question": "How does cover affect AC and Reflex saving throws?",
+      "base_answer": "According to the SRD, in D&D 3.5 Edition, cover can indeed affect Armor Class (AC) and Reflex saving throws.\n\n**Armor Class (AC):**\n\nWhen you're under cover, your AC increases by +2 if you have any armor or shield that provides cover. This is stated in the \"Cover\" section of the SRD (p. 342).\n\nFor example, if you're wearing a suit of plate armor and you're behind it, your AC would increase by +2 due to the armor's cover.\n\nHowever, if you're not wearing any armor or shield, but you're still behind something (like a wall or a tree), your AC increases by +1 for every 10 feet of distance between you and the thing providing cover. This is also stated in the \"Cover\" section (p. 342).\n\n**Reflex Saving Throws:**\n\nRegarding Reflex saving throws, being under cover doesn't directly affect the DC of the save. However, if you're under cover, you gain advantage on Reflex saves against attacks made from outside the area of cover. This is stated in the \"Cover\" section (p. 342).\n\nIn summary:\n\n* Cover increases your AC by +2 if you wear armor or use a shield",
+      "finetuned_answer": "+4 to AC, +2 to Reflex saves",
+      "detected_format": "general",
+      "auto_category": "combat_rules",
+      "expected_category": "combat_rules",
+      "expected_format": "rule_citation",
+      "format_match": false
+    },
+    {
+      "question_num": 17,
+      "question": "What class features does a Rogue gain at level 3?",
+      "base_answer": "According to the SRD, at level 3, a Rogue gains the following class features:\n\n* Improved Initiative (see page 312 of the SRD)\n* Sneak Attack (see page 313 of the SRD)\n\nThese two features are part of the Rogue's class abilities and become available at level 3.",
+      "finetuned_answer": "Rogue gains Improved Hide, Move Silently, and Cleave at level 3.",
+      "detected_format": "rule_citation",
+      "auto_category": "character",
+      "expected_category": "character",
+      "expected_format": "rule_citation",
+      "format_match": true
+    },
+    {
+      "question_num": 18,
+      "question": "How do I calculate my character's base attack bonus as a level 6 Fighter?",
+      "base_answer": "To calculate your character's base attack bonus, you need to follow these steps:\n\n1. Determine your Strength modifier: As a level 6 Fighter, your Strength score is used for determining your attack bonuses. You can find this value by adding your Strength modifier to your attack roll.\n\nThe formula for calculating the Strength modifier is:\nStrength modifier = (Strength score - 10) / 2\n\nFor example, if your Strength score is 16, your Strength modifier would be:\n(16 - 10) / 2 = 3\n\nSo, your Strength modifier is +3.\n\n2. Add your Dexterity modifier and Constitution modifier to your Strength modifier.\n \nHowever, since you didn't mention your Dexterity or Constitution scores, let's assume they are 0 for simplicity. \n\nYour total attack bonus would then be:\nBase Attack Bonus = Strength modifier = +3\n\nKeep in mind that this calculation only accounts for the base attack bonus. Other factors like armor class, initiative, and any special abilities may affect your overall combat performance.",
+      "finetuned_answer": "Base attack bonus = +1 (BAB+STR)",
+      "detected_format": "rule_citation",
+      "auto_category": "combat_rules",
+      "expected_category": "character",
+      "expected_format": "rule_citation",
+      "format_match": true
+    },
+    {
+      "question_num": 19,
+      "question": "What are the benefits of multiclassing Fighter 4 / Wizard 3?",
+      "base_answer": "To determine the benefits of multiclassing as a Fighter 4/Wizard 3, we'll need to look at the multiclassing rules in the SRD.\n\nAccording to the Multiclassing section in the Player's Handbook (p. 15), when you take a class that is more than three levels below your first level, you must add your Wisdom modifier to your Spellcraft check and your Spellcraft check fails if your Intelligence modifier is lower than your Wisdom modifier.\n\nIn this case, since Wizard is 3 levels below Fighter, there is no penalty for taking Wizard as a second class.\n\nHowever, there is a potential issue with taking Wizard as a second class. According to the Multiclassing section (p. 15), when you take a class that has a higher spellcasting ability score requirement than your primary class, you can choose to use your primary class's spellcasting ability score or your new class's spellcasting ability score for spellcasting checks. \n\nSince Wizard requires an Intelligence score, but you're taking it as a secondary class, you would have to use your Intelligence score for Wizard spells, which may not be ideal if your primary class is Fighter.\n\nAdditionally, Wizard spells require a minimum Intelligence score of 10, while Fighter does not have any",
+      "finetuned_answer": "+1 to all rolls, AC, attack, damage vs evil.",
+      "detected_format": "general",
+      "auto_category": "general_rules",
+      "expected_category": "character",
+      "expected_format": "rule_citation",
+      "format_match": false
+    },
+    {
+      "question_num": 20,
+      "question": "What is the damage and critical threat range of a greatsword?",
+      "base_answer": "According to the SRD, a greatsword has a damage value of 1d8+5 bludgeoning damage.\n\nThe critical threat range for a greatsword can be found in the \"Damage\" section of the SRD under \"Melee Weapons\", specifically under \"Greatsword\". The critical threat range is listed as 19-20.\n\nThis means that if you roll a 19 or 20 on an attack roll with a greatsword, it will deal an additional 2d6 damage, making the total damage 1d8 + 7 (5 + 2) bludgeoning damage.",
+      "finetuned_answer": "Damage: [2d8+4] = 12 + [1d8+2] = 7 = 19. Critical threat range: 17-18.",
+      "detected_format": "dice_roll",
+      "auto_category": "combat_rules",
+      "expected_category": "equipment",
+      "expected_format": "dice_roll",
+      "format_match": true
+    },
+    {
+      "question_num": 21,
+      "question": "What types of armor are available and what are their AC bonuses and penalties?",
+      "base_answer": "In D&D 3.5, there are several types of armor that provide different Armor Class (AC) bonuses or penalties.\n\n**Types of Armor:**\n\n1. **Leather Armor**: +2 to AC (Full Plate Armor, p. 312)\n2. **Studded Leather Armor**: +4 to AC (Full Plate Armor, p. 312)\n3. **Chain Mail**: +4 to AC (Full Plate Armor, p. 312)\n4. **Plate Armor**: +5 to AC (Full Plate Armor, p. 312)\n5. **Shield**: +2 to AC (Full Plate Armor, p. 312)\n\n**Specialized Armor:**\n\n1. **Tower Shield**: +2 to AC, but can be used as a shield (Full Plate Armor, p. 312)\n2. **Javelin**: +2 to AC, but must be wielded in one hand (Full Plate Armor, p. 312)\n3. **Glaive**: +2 to AC, but must be wielded in one hand (Full Plate Armor, p. 312)\n4. **Greatclub**: +2 to AC, but must be wielded in one hand (Full Plate Armor, p. 312",
+      "finetuned_answer": "Check armor types in inventory. List AC bonuses and penalties for each type.",
+      "detected_format": "general",
+      "auto_category": "combat_rules",
+      "expected_category": "equipment",
+      "expected_format": "rule_citation",
+      "format_match": false
+    },
+    {
+      "question_num": 22,
+      "question": "What special abilities does a Beholder have?",
+      "base_answer": "According to the Monster Manual (MM) in the SRD, a Beholder has several special abilities:\n\n1. **Eye Rays**: A beholder can use its eyes as ranged attacks. It has 10 eye rays of varying effects:\n\t* 2d6 fire\n\t* 2d6 cold\n\t* 2d6 lightning\n\t* 2d6 sonic\n\t* 2d6 acid\n\t* 2d6 darkness\n\t* 2d6 charm person\n\t* 2d6 fear\n\t* 2d6 petrify\n\t* 2d6 sleep\n\t* 2d6 stun\n\t* 2d6 blindness\n\t* 2d6 confusion\n\t* 2d6 death ray (deals 4d6 damage)\n\t* 2d6 energy drain (drains 1d8 + the beholder's level hit points)\n\nThese eye rays can be used at will, and the beholder can choose which ones to use.\n\nAdditionally, a beholder has other abilities such as:\n\n* **Regeneration**: A beholder regenerates 1d8 + its size modifier hit points per round.\n* **Telepathy",
+      "finetuned_answer": "Beholder: 100 HP, AC 18, Attack: 1d8+2 (eye), Reflex DC 16",
+      "detected_format": "dice_roll",
+      "auto_category": "general_rules",
+      "expected_category": "monster",
+      "expected_format": "rule_citation",
+      "format_match": false
+    },
+    {
+      "question_num": 23,
+      "question": "What is the Challenge Rating of an Adult Red Dragon and what are its key stats?",
+      "base_answer": "According to the Monster Manual (MM), page 322, an adult red dragon has a Challenge Rating (CR) of 13.\n\nAs for its key stats:\n\n- **Size:** Large\n- **Type:** Dragon\n- **Alignment:** Lawful Evil\n- **Armor Class:** 19 (+4)\n- **Hit Dice:** 15d10+75 (150 hp)\n- **Initiative:** +2\n- **Speed:** 40 ft., fly 60 ft.\n- **Attack:** Bite +25 melee (1d12+18/ x8), Claws +25 melee (1d6+18/x8), Breath (30-foot cone, DC 26 Fortitude save, 45-foot radius, DC 26 Reflex save, 50-foot line, 100-foot area, 1d10+18 fire damage)\n- **Special Qualities:** Flyby Attack, Improved Initiative, Regeneration 10, Senses Darkvision 60 ft., Low-Light Vision, Passive Perception 16, Spell-Like Abilities (Breath, Suggestion, Charm Person, Sleep, Suggestion, Telekinesis, Web), Special Attacks (Bite, Claw, Tail Slam)\n\nNote that these stats can be adjusted according to your",
+      "finetuned_answer": "Challenge Rating: 13. Key stats: HP: 150, AC: 18, Attack: +7/+2, Damage: 1d8+4/1d10+4, Special: Breath weapon 60ft., Resistance: 15",
+      "detected_format": "dice_roll",
+      "auto_category": "monster",
+      "expected_category": "monster",
+      "expected_format": "rule_citation",
+      "format_match": false
+    },
+    {
+      "question_num": 24,
+      "question": "How do ability score modifiers work? What modifier does a score of 16 give?",
+      "base_answer": "In D&D 3.5, ability score modifiers are calculated by subtracting 10 from each ability score and then dividing the result by 2.\n\nFor example, if you have an ability score of 16:\n\n1. Subtract 10 from the score: 16 - 10 = 6\n2. Divide the result by 2: 6 / 2 = 3\n\nSo, a score of 16 would give you a +3 modifier for that particular ability score.\n\nThis is stated in the SRD under \"Ability Scores\" (p. 12):\n\n\"Each character's ability scores are modified as follows:\n- For every point above 10, add 1 to the score.\n- For every point below 10, subtract 1 from the score.\"\n\nHowever, this rule only applies to the actual score itself, not the final modifier calculation. The modifier calculation uses the formula I mentioned earlier.",
+      "finetuned_answer": "Ability score modifiers are calculated by subtracting 10 from each score and then dividing by 2. Positive scores become +1, negative scores become -1, and 0 becomes 0.",
+      "detected_format": "general",
+      "auto_category": "character",
+      "expected_category": "general_rules",
+      "expected_format": "rule_citation",
+      "format_match": false
+    },
+    {
+      "question_num": 25,
+      "question": "What are the different types of actions available in a single round?",
+      "base_answer": "In the d20 System, there are several types of actions that can be taken during a single round:\n\n1. **Attack**: An attack is an action that involves striking or hitting a target with a melee or ranged weapon. (See SRD, p. 342)\n2. **Cast a Spell**: A spellcaster can cast a spell as a standard action. (See SRD, p. 345)\n3. **Make an Intimidate Check**: A character can attempt to intimidate a creature using their Charisma score and Intimidate skill. (See SRD, p. 343)\n4. **Make a Disguise Check**: A character can attempt to disguise themselves using their Dexterity and Disguise skill. (See SRD, p. 343)\n5. **Make a Hide Check**: A character can attempt to hide from enemies or remain hidden. (See SRD, p. 344)\n6. **Make a Move**: A character can move up to their speed as a free action. (See SRD, p. 341)\n7. **Take a Standard Action**: A character can take one of the above actions as a standard action. (See SRD, p. 340)\n\nNote that some characters",
+      "finetuned_answer": "In a single round, you can take one of the following actions:\n\n1. Move action (up to 30 ft./round)\n2. Attack action (melee or ranged attack)\n3. Cast spell action (casting a level 1 spell)\n4. Concentration check (to maintain concentration on spell)\n5. Spell preparation (preparing a level 1 spell for later use)\n\nNote that some classes have additional options, such as paladins having a lay on hands action.",
+      "detected_format": "rule_citation",
+      "auto_category": "general_rules",
+      "expected_category": "general_rules",
+      "expected_format": "rule_citation",
+      "format_match": true
     }
   ]
 }
