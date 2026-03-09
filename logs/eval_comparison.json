@@ -1,0 +1,87 @@
+{
+  "eval_timestamp": "2026-03-05T14:33:35.090049",
+  "config": {
+    "base_model": "unsloth/Llama-3.2-3B-Instruct",
+    "finetuned_model": "models/sft-dnd-lora",
+    "num_samples": 50,
+    "max_new_tokens": 256,
+    "temperature": 0.1
+  },
+  "auto_eval_metrics": {
+    "num_samples": 50,
+    "base_model": {
+      "avg_keyword_match_rate": 0.66,
+      "empty_response_rate": 0.0,
+      "repetitive_response_rate": 0.0,
+      "avg_dnd_term_density": 0.0668
+    },
+    "finetuned_model": {
+      "avg_keyword_match_rate": 0.98,
+      "empty_response_rate": 0.0,
+      "repetitive_response_rate": 0.0,
+      "avg_dnd_term_density": 0.2738
+    }
+  },
+  "fixed_question_results": [
+    {
+      "question_num": 1,
+      "question": "How does the Fireball spell work?",
+      "base_answer": "According to the SRD, the Fireball spell is a 4th-level evocation spell that deals fire damage to all creatures and objects in a large area.\n\nThe spell's effects can be found in the \"Evocations\" section of the spell list in the Player's Handbook (p. 173) or the Complete Divine (p. 141).\n\nHere's how it works:\n\n* The spell creates a 40-foot radius sphere of fire centered on a point you choose within range.\n* All creatures and objects within this area must make a Fortitude save (DC 18) or take 1d6 fire damage per caster level (minimum 2d6).\n* The spell also deals an additional 1d6 fire damage for every 10 feet of distance from the center of the blast beyond the initial 40-foot radius.\n* Creatures that fail their saving throw are also blinded and deafened for 1 minute.\n\nNote that the spell's effects last for 1 round after the spell ends.\n\nIt's worth noting that the spell's damage output increases as the caster's level increases, making it a powerful tool for dealing massive amounts of damage to multiple targets at once.",
+      "finetuned_answer": "Fireball: Evocation [Fire] level Sor/Wiz 3. Deals 1d6 fire damage/level to all in area...."
+    },
+    {
+      "question_num": 2,
+      "question": "Can I cast Reverse Gravity at wizard level 12?",
+      "base_answer": "According to the SRD, the spell Reverse Gravity is a 9th-level evocation spell (see SRD, p. 294).\n\nAs a general rule, wizards can cast spells up to their maximum spell slots per day, which is determined by their Wisdom modifier and their level.\n\nSince you're asking about casting Reverse Gravity at level 12, let's calculate your maximum spell slots:\n\n* At level 12, your Wisdom modifier is +4 (assuming a standard human or half-elf character).\n* Your maximum spell slots = (Wisdom modifier) x 8 = +32.\n* Since you have 8 + 4 = 12 spell slots available.\n\nHowever, since Reverse Gravity requires a 9th-level slot, it exceeds your available spell slots. Therefore, you cannot cast Reverse Gravity as a 12th-level wizard.\n\nIf you want to cast Reverse Gravity, you would need to be at least 9th level.",
+      "finetuned_answer": "Yes, you can cast Reverse Gravity at wizard level 12 (level 7 slot: 1→0)."
+    },
+    {
+      "question_num": 3,
+      "question": "What is the AC bonus from a Tower Shield?",
+      "base_answer": "According to the SRD, a Tower Shield provides a +2 bonus to Armor Class (AC) due to its size and weight. This is stated in the \"Shield\" section of the SRD under \"Armor\" (p. 342).\n\nSo, if you're wearing a Tower Shield, your AC would increase by +2.",
+      "finetuned_answer": "+4 to AC"
+    },
+    {
+      "question_num": 4,
+      "question": "How many hit points does a level 5 Fighter have on average?",
+      "base_answer": "To determine the average hit points for a level 5 Fighter, we need to refer to the \"Hit Points\" section in the \"Character Creation\" chapter of the SRD.\n\nAccording to the table in that section, at level 5, a Fighter's base hit points are calculated as follows:\n\n* 1d8 + Constitution modifier + 10\n\nSince there is no Constitution modifier listed for a level 5 character, we can assume it is 0 (as per the default values provided).\n\nSo, the base hit points would be:\n1d8 + 0 + 10 = 11\n\nHowever, this is not an average value. To get the average hit points, we need to consider the distribution of the roll of a d8. The average value of a d8 is (1+2+...+8)/8 = 4.5.\n\nTherefore, the average hit points for a level 5 Fighter would be:\n11 + 4.5 = 15.5\n\nKeep in mind that this is just an estimate and actual results may vary depending on the specific build and any additional abilities or equipment the character may possess.",
+      "finetuned_answer": "Calculate HP from character sheet. Check for damage taken this round. Update status."
+    },
+    {
+      "question_num": 5,
+      "question": "Explain the grapple rules step by step.",
+      "base_answer": "The Grapple rule in D&D 3.5 Edition is outlined in the Player's Handbook, page 294-295. Here's a step-by-step explanation of how to use the Grapple rule:\n\n**Initiating a Grapple**\n\n1. **Make a melee attack**: A character must make a melee attack against an opponent using a grab or trip attack (see below).\n2. **Roll a Strength check**: The attacker rolls a Strength check (Fortitude DC) to see if they can successfully grapple their target.\n\t* The DC for a successful grapple is equal to the opponent's Fortitude save bonus plus their Strength modifier.\n\t* If the attacker's Strength score is 10 or higher, the DC increases by +2.\n\n**Grasping and Entangling**\n\nIf the attack hits, the attacker gets to attempt to grapple the opponent.\n\n1. **Get into position**: The attacker must get within reach of the opponent and make a melee attack that allows them to grapple.\n2. **Grab the opponent**: The attacker makes a grab attack, which is a type of melee attack that deals no damage but has a chance to grapple the opponent.\n3. **Entangle**: If the attacker succeeds at grabbing the opponent, they become",
+      "finetuned_answer": "Grapple: Touch [1d20+6] = 23. Hit! Grapple check: [1d20+8] = 22 vs [1d20+5] = 11. Grappled!"
+    },
+    {
+      "question_num": 6,
+      "question": "What happens when I roll a natural 1 on an attack?",
+      "base_answer": "According to the SRD, when you roll a natural 1 on an attack roll, it is considered a critical failure.\n\nThe relevant rule can be found in the \"Critical Failure\" section of the Attack and Damage table in the SRD (p. 294).\n\nA critical failure occurs when you roll a 1 on your attack roll, which results in the following effects:\n\n* The attacker's attack misses completely.\n* If the target has a Fortitude save, the target must make a Fortitude save or become shaken for 1 round.\n* If the target has a Reflex save, the target must make a Reflex save or become prone.\n* If the target has no saves, the target takes damage equal to the full amount of the attack's damage.\n\nNote that this only applies if the attack was made as a melee attack; ranged attacks do not have this effect.",
+      "finetuned_answer": "Rolling 1 damage of -2 or less."
+    },
+    {
+      "question_num": 7,
+      "question": "How does Power Attack work with a two-handed weapon?",
+      "base_answer": "According to the SRD, in D&D 3.5 Edition, when using a two-handed weapon, you can use the Power Attack feat or the Great Weapon Master feat.\n\nThe Power Attack feat allows you to deal an extra 1d6 damage with your attack roll if you score a critical hit. However, this feat is not specifically tied to a particular type of weapon, including two-handed weapons.\n\nOn the other hand, the Great Weapon Master feat states that when you use a one-handed or two-handed melee attack with a greatclub, greataxe, greatsword, longsword, or shortsword, you can make a power attack as a full-round action instead of making a separate attack. This means you can choose to deal an extra 1d6 damage by taking the -5 penalty to your attack roll and then rolling the damage dice for the attack.\n\nSo, to summarize:\n\n* Power Attack is available with any two-handed weapon, but it requires a separate attack roll.\n* Great Weapon Master is only available with certain types of two-handed weapons (greatclub, greataxe, greatsword, longsword, or shortsword), and allows you to make a power attack as a full-round action instead of making a separate attack.",
+      "finetuned_answer": "Power Attack requires a one-handed weapon."
+    },
+    {
+      "question_num": 8,
+      "question": "Can a Cleric spontaneously cast healing spells?",
+      "base_answer": "According to the Spellcasting section in the SRD, spellcasters can choose to use their standard actions to cast a spell at will or as a free action.\n\nIn the case of a Cleric, they have access to spells that can be cast at will, which means they can choose to cast those spells without using up any of their limited spell slots. However, there is no specific rule that states a Cleric must wait for an opportunity to cast a healing spell.\n\nThe key phrase here is \"at will\" - it implies that a Cleric can choose to cast a spell whenever they want, not necessarily only during a turn or when an opportunity arises.\n\nSo, yes, a Cleric can indeed spontaneously cast healing spells at will, without waiting for a specific situation or opportunity.",
+      "finetuned_answer": "Yes, Clerics can cast healing spells without preparation. Check spellcraft DC or caster level."
+    },
+    {
+      "question_num": 9,
+      "question": "What are the saving throw DCs for a level 7 Wizard's spells?",
+      "base_answer": "According to the SRD, Wizards in D&D 3.5 Edition have access to spells that can be cast at will or as a standard action.\n\nFor a level 7 Wizard, their spellcasting ability is Intelligence (or Charisma if they're a Spellcaster Wizard), and their spell slots are determined by their Wisdom (if they're an Arcane Trickster) or Intelligence (otherwise).\n\nThe Spellcraft check DC is calculated using the following formula:\n\nSpellcraft DC = 10 + (spell level / 2)\n\nSince you didn't specify which type of Wizard, I'll provide two different answers:\n\n- For a Spellcaster Wizard (using Intelligence): \n   - Level 7 Wizard has 4th-level spells available.\n   - Spellcraft DC = 10 + (4/2) = 14\n\n- For an Arcane Trickster Wizard (using Wisdom):\n   - Level 7 Wizard has 4th-level spells available.\n   - Spellcraft DC = 10 + (4/2) = 14",
+      "finetuned_answer": "Check spellbook or character sheet. Spell DCs vary by spell."
+    },
+    {
+      "question_num": 10,
+      "question": "How does flanking work in combat?",
+      "base_answer": "In D&D 3.5, flanking is a special positioning tactic that can be used to gain an advantage in combat.\n\nAccording to the SRD (System Reference Document), flanking is defined as \"a position from which you can attack a target without being attacked by any other creature\" (p. 342).\n\nTo achieve this, a character must be positioned at least two spaces away from the target and have no other creatures between them. This means that if there's another creature standing between the attacker and the target, it blocks the line of sight or creates a barrier that prevents the attacker from attacking.\n\nWhen a character is flanked, they gain a +2 bonus to their attack rolls against the target (p. 342). However, if the target has a higher initiative than the flanking character, the target gains a -1 penalty to its attacks against the flanking character (p. 342).\n\nIt's worth noting that flanking is not just limited to melee attacks; characters can also use ranged attacks to flank a target. In this case, the range of the attack determines whether the flanking bonus applies (p. 342).\n\nOverall, flanking is a powerful tactical advantage that can turn the tide of battle in your favor. Just remember to",
+      "finetuned_answer": "Flanking: +2 attack bonus to flank. Must be behind enemy and not in front or side."
+    }
+  ]
+}
