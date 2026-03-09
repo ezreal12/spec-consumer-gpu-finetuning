@@ -555,3 +555,53 @@ subagent-driven-development (단계별 순차)
 6. Edge Cases Tested - 예외 상황 테스트
 7. Repeated 2-3 Times - 일관된 동작
 ```
+
+---
+
+## 📌 프로젝트 현재 상태 (2026-03-05 기준)
+
+### 파이프라인 진행 현황
+
+| 단계 | 스크립트 | 상태 | 비고 |
+|------|---------|------|------|
+| 01. 데이터 다운로드 | `01_download_data.py` | ✅ 완료 | 40,365개 QA 다운로드 |
+| 02. 데이터 전처리 | `02_prepare_data.py` | ✅ 완료 | Train 36,328 / Val 4,037 |
+| 03. QLoRA SFT 학습 | `03_train_sft.py` | ⚠️ 1-epoch 완료 | 설정값 3 epoch은 미실행 |
+| 04. 기본 평가 | `04_evaluate.py` | ✅ 완료 | 1-epoch 모델 기준 |
+| 05. GGUF 변환 | `05_convert_gguf.py` | ✅ 완료 | Q4_K_M (1.9GB), Q8_0 (3.2GB) |
+| 06. Ollama 서빙 | `06_serve_ollama.py` | ⏳ 미실행 | Ollama 미설치 |
+| 07. DPO 학습 | `07_train_dpo.py` | ⏳ 미실행 | 확장 기능 |
+| 08. 벤치마크 | `08_benchmark.py` | ⏳ 미실행 | MMLU/HellaSwag 벤치마크 |
+
+### 1-epoch 학습 결과 요약
+
+- **Loss**: 3.978 → 0.133 (96.7% 감소), Eval Loss: 0.125
+- **키워드 매칭률**: 66% → 98% (+48.5%)
+- **D&D 용어 밀도**: 0.067 → 0.274 (+309%)
+- **GPU VRAM**: 4,627 / 20,470 MB (22.6%)
+
+### 주요 경로
+
+| 경로 | 설명 |
+|------|------|
+| `configs/train_sft.yaml` | SFT 학습 하이퍼파라미터 (가장 중요) |
+| `configs/eval.yaml` | 평가 설정 |
+| `models/sft-dnd-lora/lora-adapter/` | LoRA 어댑터 (1-epoch) |
+| `models/gguf/` | GGUF 변환 모델 + Modelfile |
+| `outputs/eval_side_by_side.txt` | 베이스 vs 파인튜닝 답변 비교 |
+| `logs/` | 학습/평가/변환 전체 로그 |
+| `docs/reports/` | E2E 검증 보고서, 인수인계 문서 |
+
+### 남은 작업
+
+1. 3 epoch 전체 학습 (`make train` — `num_train_epochs: 3` 이미 복원됨)
+2. 체계적 벤치마크 (`make benchmark`)
+3. Ollama 서빙 (`make serve` — Ollama 설치 필요)
+4. DPO 학습 (선택: `make train-dpo`)
+5. 실험 비교 (선택: `make experiment-rank/quant/model`)
+
+### 알려진 이슈
+
+- **LoRA 어댑터 경로**: `03_train_sft.py`가 `models/sft-dnd-lora/lora-adapter/`에 저장 → 04, 05 스크립트에 자동 탐색 로직 추가됨
+- **GGUF 변환 시 sudo 필요**: `apt-get install libssl-dev cmake libcurl4-openssl-dev` (sudo 없는 환경에서는 수동 빌드 필요)
+- **PyTorch 2.10+ API 변경**: `total_mem` → `total_memory` (05 스크립트에서 수정됨)
