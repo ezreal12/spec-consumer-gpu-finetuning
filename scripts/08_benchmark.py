@@ -1162,6 +1162,10 @@ def main():
     lora_abs_path = Path(lora_path)
     if not lora_abs_path.is_absolute():
         lora_abs_path = PROJECT_ROOT / lora_path
+    # lora-adapter/ 하위 디렉토리 자동 탐색 (04_evaluate.py, 05_export_gguf.py와 동일)
+    lora_subdir = lora_abs_path / "lora-adapter"
+    if (lora_subdir / "adapter_config.json").exists():
+        lora_abs_path = lora_subdir
 
     console.print(f"\n[bold]설정:[/bold]")
     console.print(f"  베이스 모델: [cyan]{base_model}[/cyan]")
