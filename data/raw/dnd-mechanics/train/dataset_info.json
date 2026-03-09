@@ -1,0 +1,46 @@
+{
+  "builder_name": "parquet",
+  "citation": "",
+  "config_name": "default",
+  "dataset_name": "dnd-mechanics-dataset",
+  "dataset_size": 3567883,
+  "description": "",
+  "download_checksums": {
+    "hf://datasets/m0no1/dnd-mechanics-dataset@2b0aadc855d058d620fa9f3b369b5ec171ed1f9b/data/train-00000-of-00001.parquet": {
+      "num_bytes": 780627,
+      "checksum": null
+    }
+  },
+  "download_size": 780627,
+  "features": {
+    "instruction": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "input": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "output": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": "",
+  "size_in_bytes": 4348510,
+  "splits": {
+    "train": {
+      "name": "train",
+      "num_bytes": 3567883,
+      "num_examples": 40365,
+      "dataset_name": "dnd-mechanics-dataset"
+    }
+  },
+  "version": {
+    "version_str": "0.0.0",
+    "major": 0,
+    "minor": 0,
+    "patch": 0
+  }
+}
