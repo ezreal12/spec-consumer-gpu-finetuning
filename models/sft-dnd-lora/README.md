@@ -4,9 +4,9 @@ library_name: transformers
 model_name: sft-dnd-lora
 tags:
 - generated_from_trainer
-- sft
 - trl
 - unsloth
+- sft
 licence: license
 ---
 

@@ -27,7 +27,7 @@
     },
     "tie_word_embeddings": true,
     "unsloth_fixed": true,
-    "unsloth_version": "2026.3.3",
+    "unsloth_version": "2026.3.4",
     "use_cache": true,
     "vocab_size": 128256
 }
