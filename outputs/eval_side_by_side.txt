@@ -1,8 +1,8 @@
 ================================================================================
 모델 평가 비교 결과 (Side-by-Side)
-생성 시간: 2026-03-09 12:24:08
+생성 시간: 2026-03-12 03:34:35
 베이스 모델: unsloth/Llama-3.2-3B-Instruct
-파인튜닝 모델: models/sft-dnd-lora
+파인튜닝 모델: models/dpo-dnd-lora
 ================================================================================
 
 ----------------------------------------
@@ -12,22 +12,22 @@
 
 메트릭                                   베이스       파인튜닝
 ----------------------------------------------------
-키워드 매칭율                            0.6733     0.9833
+키워드 매칭율                            0.6200     0.9700
 빈 응답 비율                            0.0000     0.0000
 반복 응답 비율                           0.0000     0.0000
-D&D 용어 밀도                          0.0672     0.2738
-Token F1                           0.0310     0.7215
-길이 비율                             17.4608     1.0104
+D&D 용어 밀도                          0.0638     0.2747
+Token F1                           0.0316     0.7314
+길이 비율                             16.2040     0.9889
 
 ----------------------------------------
 카테고리별 성능 요약
 ----------------------------------------
 카테고리                     수       F1      길이비       포맷
 ----------------------------------------------------
-action_resolution       11   0.6653   1.0025   1.0000
-combat_rules             1   0.5714   1.0000   1.0000
-general_rules           36   0.7393   1.0137   1.0000
-spell_magic              2   0.7857   1.0000   1.0000
+action_resolution       11   0.6386   0.9675   1.0000
+combat_rules             1   0.7143   1.0000   1.0000
+general_rules           36   0.7532   0.9946   1.0000
+spell_magic              2   0.8571   1.0000   1.0000
 
 ================================================================================
 고정 질문 답변 비교
@@ -39,20 +39,22 @@ Q: I attack the goblin with my longsword. How do I resolve this?
 [베이스 모델 답변]
 To resolve your attack, you'll need to follow these steps:
 
-1. **Roll an Attack Roll**: First, roll a d20 and add your Attack bonus, which is determined by your Strength modifier (+0 in your case) and your proficiency bonus (which is +2 for a proficient Longsword wielder like yourself).
+1. **Roll an Attack Roll**: Roll a d20 and add your Attack Bonus (+2 in your case) to the roll. The total result is your attack roll.
 
-   The total result of this roll will be your attack roll.
+According to the SRD (p. 33), "When making an attack, you must first make an attack roll." 
 
-2. **Check the Goblin's Armor Class (AC)**: Look up the goblin's AC in its stat block or consult with your Dungeon Master (DM). For a typical goblin, their AC would likely be around 11.
+The formula for calculating the attack roll is: 
+Attack = d20 + Attack Bonus
 
-3. **Compare the Rolls**: If your attack roll equals or exceeds the goblin's AC, you hit. Otherwise, you miss.
+In your case:
+Attack = d20 + 2
 
-4. **Deal Damage**: If you hit, you then deal damage equal to 1d8+2 (the damage listed for a Longsword in the SRD).
+Please roll a d20 and add 2 to the result.
 
-Please note that there might be additional factors at play, such as any special abilities or effects the DM has set up for the encounter. Be sure to clarify with your DM if you're unsure about anything.
+(Note: If you have any other abilities or feats that affect your attack roll, please let me know and I can help you incorporate those into the calculation.)
 
 [파인튜닝 모델 답변]
-Attack: [1d20+5] = 23 vs AC 16. Hit! Damage: [1d8+3] = 7 slashing.
+Attack: [1d20+5] = 21 vs AC 17. Hit! Damage: [1d8+3] = 9 slashing.
 
 [포맷: dice_roll] [카테고리: action_resolution]
 --------------------------------------------------------------------------------
@@ -61,21 +63,16 @@ Attack: [1d20+5] = 23 vs AC 16. Hit! Damage: [1d8+3] = 7 slashing.
 Q: I cast Magic Missile at the enemy mage. What happens?
 
 [베이스 모델 답변]
-According to the SRD, when you cast Magic Missile (PHB p. 272), it shoots three missiles of magical force at your target.
+According to the SRD, when you cast Magic Missile (PHB p. 269), it is an evocation spell that automatically hits its target and deals 1d4+1 force damage.
 
-The spell's effects depend on the number of targets hit:
+In your case, since you've cast Magic Missile at the enemy mage, it will hit them and deal 1d4+1 force damage. The exact amount of damage dealt depends on the roll of the dice.
 
-* If you hit one target, that target takes 1d4+1 force damage.
-* If you hit two or more targets, each target takes 1d4+1 force damage.
-
-Since you mentioned you cast Magic Missile at an enemy mage, let's assume you hit them once. The enemy mage would take 1d4+1 force damage from the missile.
-
-Please note that this is just the initial effect. There may be additional effects depending on the situation and any other factors present in the game.
+The spell's effects do not have any additional interactions or complications beyond dealing damage, so there should be no other consequences for casting Magic Missile in this scenario.
 
 [파인튜닝 모델 답변]
-Range: Medium, Duration: Instantaneous
+You cannot cast Magic Missile at an enemy. It's a ranged spell that targets a single creature.
 
-[포맷: general] [카테고리: action_resolution]
+[포맷: rule_citation] [카테고리: action_resolution]
 --------------------------------------------------------------------------------
 
 --- 질문 3 ---
@@ -86,10 +83,10 @@ To determine if you successfully pick the lock, you'll need to make an Intellige
 
 According to the SRD (p. 294), the Disable Device skill is used for tasks such as picking locks, disarming traps, and repairing devices. The DC (Difficulty Class) of the task is determined by the DM.
 
-Please provide me with the DC for this particular lock, or I can help you generate one if needed. Additionally, please let me know what your character's Intelligence modifier and any relevant skills or tools they possess that might affect the check.
+Please provide me with the DC for this particular lock, or I can help you generate one if needed. Additionally, please specify your character's relevant skills and any other relevant abilities that might affect the check.
 
 [파인튜닝 모델 답변]
-Open Lock: [1d20+8] = 17 vs DC 18. Failed.
+Open Lock: [1d20+10] = 30 vs DC 23. Success! The lock clicks open.
 
 [포맷: dice_roll] [카테고리: action_resolution]
 --------------------------------------------------------------------------------
@@ -100,20 +97,24 @@ Q: I attempt to grapple the orc. How does this work?
 [베이스 모델 답변]
 To determine if you successfully grapple an orc, we'll need to check your Grapple check.
 
-According to the SRD (p. 342), to grapple a creature, you must make a Strength (Athletics) check against its grappled opponent's Reflex save. The DC for this check is equal to the opponent's Fortitude save bonus plus their Strength modifier.
+According to the SRD (p. 342), to grapple a creature, you must make a Strength check against the creature's Reflex save. The DC for this check is equal to the creature's Fortitude save bonus plus its size modifier.
 
-In your case, since you're trying to grapple an orc, let's assume it has a Fortitude save bonus and a Strength modifier. If I had that information, I could give you a more precise answer.
+In your case, since you're trying to grapple an orc, let's look at the orc's stats. According to the Monster Manual (p. 312), an orc has a Fortitude save bonus of +2 and a size modifier of -1.
 
-However, without knowing those values, I can tell you that you'll need to add your Strength modifier to your Athletics check to determine if you succeed or fail. A successful check will allow you to grapple the orc, while a failed check will result in nothing happening.
+So, the DC for your Grapple check would be:
 
-Keep in mind that grappled creatures have limited movement options, so even if you don't succeed initially, you may still be able to grapple them later if they try to move away from you.
+DC = Orc's Fortitude save bonus + Size modifier
+= +2 + (-1)
+= +1
 
-If you'd like to proceed, please provide me with the orc's Fortitude save bonus and Strength modifier, and I can help you calculate your Athletics check.
+Now, roll a d20 and add your Strength modifier to the result. If the total equals or exceeds the DC, you successfully grapple the orc.
+
+Please provide me with your Strength score and any other relevant information so I can help you calculate your chances of success!
 
 [파인튜닝 모델 답변]
-Make touch attack, then STR check vs opponent's STR or BAB + size modifier. If successful, grab and hold.
+Grapple: Touch [1d20+6] = 7. Hit! Grapple check: [1d20+8] = 9 vs [1d20+5] = 14. They escape!
 
-[포맷: rule_citation] [카테고리: action_resolution]
+[포맷: dice_roll] [카테고리: action_resolution]
 --------------------------------------------------------------------------------
 
 --- 질문 5 ---
@@ -122,16 +123,16 @@ Q: I check for traps in the corridor. What skill do I use and what do I roll?
 [베이스 모델 답변]
 To check for traps, you would use your Perception skill.
 
-According to the SRD (Section 4: Skills), the Perception skill is used to detect hidden or concealed objects, including traps. 
+According to the SRD (Section 4.9, "Perception"), the Perception skill is used to detect hidden or concealed objects, including traps.
 
-When checking for traps, you make a Perception check using your Wisdom modifier (+0) and adding your Perception bonus (which is equal to your Wisdom modifier if you have no other bonuses).
+When checking for traps, you make a Perception check using your relevant skill level (Wisdom for Perception) plus any applicable bonuses from skills like Disable Device or Trapfinding.
 
-The DC (Difficulty Class) of the trap will determine how successful your Perception check is. If the result equals or exceeds the DC, you succeed; otherwise, you trigger the trap.
+The DC (Difficulty Class) of the trap will be set by the DM, but it's typically around 15-20 for most common traps.
 
-Please let me know the DC of the trap you're trying to detect, and I can help you calculate the required Perception check.
+So, if you're making a Perception check to detect a trap, you'd roll a d20 and add your Wisdom modifier (if applicable), then compare the result to the DC set by the DM. If the total equals or exceeds the DC, you succeed; otherwise, the trap triggers.
 
 [파인튜닝 모델 답변]
-Search for traps: [1d20+8] = 17 vs DC 16. Success!
+Spot: [1d20+7] = 11 vs DC 19. Failed.
 
 [포맷: dice_roll] [카테고리: general_rules]
 --------------------------------------------------------------------------------
@@ -140,16 +141,16 @@ Search for traps: [1d20+8] = 17 vs DC 16. Success!
 Q: I attack with my shortbow from 60 feet away. Are there any penalties?
 
 [베이스 모델 답변]
-According to the SRD, when attacking with a ranged weapon like your shortbow, you must make a ranged attack roll.
+According to the SRD, in D&D 3.5 Edition, ranged attacks have a penalty due to the distance.
 
-The SRD states that "When making a ranged attack, you must make a ranged attack roll" (p. 342).
+The SRD states that "Ranged attacks made at ranges greater than 30 feet incur a -1 penalty" (p. 342).
 
-Since you're attacking from 60 feet away, which is within range for a long-range attack, you don't incur any penalty due to distance. However, if you were attacking at closer range (less than 30 feet), you would need to add the Short Range Penalty (-10) to your attack roll.
+Since you're attacking from 60 feet away, which is greater than 30 feet, you would incur a -1 penalty to your attack roll.
 
-So, in this case, no penalty applies. Roll your attack roll!
+So, your attack roll would be modified by this penalty, making it more challenging for you to hit your target.
 
 [파인튜닝 모델 답변]
-Attack vs flat-footed AC. Check damage if hit.
+No penalty for 60 ft. Range - no -2 for 40 ft.
 
 [포맷: general] [카테고리: action_resolution]
 --------------------------------------------------------------------------------
@@ -158,65 +159,69 @@ Attack vs flat-footed AC. Check damage if hit.
 Q: I try to disarm the skeleton using my flail. How do I resolve this?
 
 [베이스 모델 답변]
-To determine if you successfully disarm the skeleton, we'll need to check your Disarm skill and the skeleton's Fortitude save.
+To disarm a skeleton, you'll need to make an attack roll against its disarm attempt. 
 
-According to the SRD (p. 342), the Disarm skill is a melee attack that can be used to disarm an opponent. The DC for disarming a creature is determined by its Dexterity modifier plus its armor class (AC).
+According to the SRD (p. 294), the Disarm check is made as a melee attack, and it requires a successful attack roll plus a successful Disable Device or Acrobatics check.
 
-Since you're trying to disarm a skeleton, which has no armor class (since it's unarmored), we'll use its Dexterity modifier as the DC. However, since skeletons have a Dexterity bonus of +2 (p. 346), we'll add that to their Dexterity modifier.
+Since you're attempting to disarm a skeleton with your flail, let's assume you're making a melee attack with your flail. You'll need to add your attack bonus to the roll.
 
-Let's assume your Disarm check is made against the skeleton's Dexterity modifier (+2) + 0 (no armor class) = +2.
+Please provide me with:
 
-Now, roll a d20 and add your Disarm skill modifier (which isn't specified in the question, so let's assume it's +5, a typical value for a skilled character). 
+1. Your attack bonus from your flail.
+2. The type of attack (melee attack).
+3. Any relevant skill checks you'd like to apply (Disable Device or Acrobatics).
 
-Rolling a d20 for you... *rolls* 14.
-
-Adding your Disarm skill modifier (+5) to the roll gives us 19.
-
-The total result is 19. Since 19 is greater than the DC of +2
+With that information, I can help you determine if you successfully disarm the skeleton.
 
 [파인튜닝 모델 답변]
-Attack roll vs skeleton's AC. If successful, damage and opponent cannot grapple. Roll damage if attack hits.
+melee attack: [1d20+2] = 10 vs AC. Hit: 1d8+STR bludgeoning damage.
 
-[포맷: general] [카테고리: action_resolution]
+[포맷: dice_roll] [카테고리: action_resolution]
 --------------------------------------------------------------------------------
 
 --- 질문 8 ---
 Q: What are the components required to cast Fireball?
 
 [베이스 모델 답변]
-To cast Fireball, you need:
+According to the Spellcraft section in the SRD, to cast Fireball, you need:
 
-- A spell slot of 4th level or higher.
-- The Spellcraft feat is not required for this spell.
+* A spell slot of 4th level or higher.
+* The caster must be at least 7th level.
 
-The spell requires no other components.
+Additionally, as per the Spellcraft section, the spell requires a successful Concentration check to maintain concentration while casting it.
 
 [파인튜닝 모델 답변]
-Fireball requires: Spellbook, Flame, and a clear area for the fireball to spread.
+Fireball requires: Scribe spell, 1st-level spell slot, 4th-level spell component (2 × 2) + 4th-level spell.
 
-[포맷: general] [카테고리: general_rules]
+[포맷: rule_citation] [카테고리: general_rules]
 --------------------------------------------------------------------------------
 
 --- 질문 9 ---
 Q: Can a level 3 Wizard cast 2nd-level spells? How many per day?
 
 [베이스 모델 답변]
-According to the Spellcasting section in the SRD, Wizards can cast spells from spell slots that match their level.
+According to the Spellcasting section in the SRD, Wizards can cast 4th-level and lower spells per day.
 
-A Wizard's spell slots are determined by their class and level. A Wizard's spell slots are calculated as follows:
+As a level 3 Wizard, you have access to spells up to 4th level. Since your spell slots for 1st-4th levels are not explicitly stated, we'll assume that you have the standard number of spell slots available at your level.
 
-* At each level, a Wizard gains additional spell slots equal to their Intelligence modifier (or Wisdom for some classes) + their level.
+A Wizard's spell slots are determined by their Intelligence modifier plus their level. For a level 3 Wizard, this would be:
 
-For example, if a Wizard has an Intelligence score of 10 (+0) and is level 3, they gain 1 additional spell slot at level 3, making their total spell slots at level 3 equal to 4 (their original 1st-level spell slot plus 3 new 1st-level spell slots).
+Intelligence modifier + 3 = 10 + 3 = 13
 
-Since a 2nd-level spell requires a 2nd-level spell slot, a level 3 Wizard would not have enough spell slots to cast a 2nd-level spell.
+Since there is no specific table or formula provided in the SRD for determining the exact number of spell slots, we will use the general guideline from the "Spell Slots" section in the Player's Handbook (p. 34):
 
-However, a Wizard can cast 1st-level spells up to their maximum number of spell slots available. 
+* 0-level spells: 8 + Int modifier
+* 1st-level spells: 4 + Int modifier
+* 2nd-level spells: 2 + Int modifier
+* 3rd-level spells: 1 + Int modifier
+* 4th-level spells: 1 + Int modifier
 
-So, a level 3 Wizard can cast 4 1st-level spells per day.
+Using the above formula, as a level 3 Wizard with an Intelligence modifier of +3, you would have:
+
+* 0-level
 
 [파인튜닝 모델 답변]
-Yes, a level 3 Wizard can cast 2nd-level spells. They have 4 spell slots for 2nd-level and 1st-level spells.
+Yes, a level 3 Wizard can cast 2nd-level spells. They have 4 slots for 2nd-level spells (1/day each) + 2 remaining.
 
 [포맷: rule_citation] [카테고리: character]
 --------------------------------------------------------------------------------
@@ -225,20 +230,18 @@ Yes, a level 3 Wizard can cast 2nd-level spells. They have 4 spell slots for 2nd
 Q: How does spell resistance work when I cast a spell on a creature with SR?
 
 [베이스 모델 답변]
-According to the Spell Resistance (SR) rule in the SRD, when you attempt to cast a spell on a creature with Spell Resistance (SR), the target's Spell Resistance score is compared to your Spellcasting Ability modifier plus the spell's Spell Save DC.
+According to the Spell Resistance (SR) rule in the SRD, when you attempt to cast a spell on a creature with SR, it has a chance to resist the spell.
 
-The Spell Save DC is calculated as follows:
+The SR value is compared to the spell's saving throw DC (Difficulty Class), and if the SR equals or exceeds the DC, the spell is resisted. The SR value can be found on the creature's stat block.
 
-Spell Save DC = Spellcasting Ability modifier + Spell Point Value of the spell
+For example, let's say you're trying to cast a 10th-level Fireball spell on a goblin with an SR of 15. If you roll a successful attack roll (which we'll assume is a 16 for this example), but the goblin's SR is higher than your spell's DC, the goblin will resist the spell.
 
-If the result equals or exceeds the target's Spell Resistance score, the target succeeds on the saving throw and the spell has no effect. If the result is lower than the target's Spell Resistance score, the target fails the saving throw and the spell has its normal effects.
+To determine whether the goblin resists the spell, you would add its SR to the attack roll result, and then compare that total to the spell's DC. In this case, the goblin's SR (15) + the attack roll (16) = 31. Since 31 is greater than the spell's DC (10), the goblin resists the spell.
 
-For example, if you're casting a 10th-level evocation spell with a Spell Save DC of +15 and the target has an SR of 18, they would succeed on the saving throw because their Spell Resistance score (18) is higher than the Spell Save DC (+15).
-
-Keep in mind that some spells may have additional requirements or exceptions for Spell Resistance, so always check the spell's description for more information.
+Keep in mind that some spells have special effects that allow them to bypass SR entirely, such as the "No Save" keyword. However
 
 [파인튜닝 모델 답변]
-Spell resistance (SR) negates spell effects. Roll d20 + caster level vs DC 15. Success = spell takes effect, failure = spell fails or has no effect.
+Spell resistance (SR) prevents spell effects. Roll d100, spell fails on 1-50 + caster level.
 
 [포맷: dice_roll] [카테고리: spell_magic]
 --------------------------------------------------------------------------------
@@ -247,34 +250,34 @@ Spell resistance (SR) negates spell effects. Roll d20 + caster level vs DC 15. S
 Q: What happens if I cast a spell with a somatic component while holding a shield?
 
 [베이스 모델 답변]
-According to the Somatic Component Rules (p. 342 of the SRD), a spell's somatic component is performed by making gestures, movements, or other physical actions that help focus your will and connect you to the magic.
+According to the Somatic Component Rules (p. 342 of the SRD), a spell's somatic component is performed by making gestures, movements, or postures that are part of the spellcasting process.
 
-However, if you're holding a shield while casting a spell with a somatic component, it can interfere with your ability to perform those gestures. The Shield Proficiency Bonus (p. 343) states that "A character who wears armor or wields a shield must make a Concentration check to maintain concentration." 
+If you're holding a shield during a spellcast, it doesn't necessarily prevent you from casting the spell. However, the DM has the discretion to decide whether your actions are consistent with the spell's description and the context of the scene.
 
-If you attempt to cast a spell with a somatic component while wearing armor or wielding a shield, you'll need to make a Concentration check to avoid dropping your shield or losing control of it. If you fail this check, you drop your shield and lose any advantage from wearing it for the duration of the spell.
+In general, if the spell requires a specific posture or movement that would be difficult or impossible to perform while holding a shield, the DM might rule that the shield interferes with the spellcasting. For example, if a spell requires you to make a sweeping motion with your arm or to move in a certain way, holding a shield could limit your ability to do so.
 
-So, in summary, casting a spell with a somatic component while holding a shield requires a successful Concentration check to maintain control of both the shield and the spellcasting.
+That being said, there's no hard-and-fast rule that says you can't cast a spell while holding a shield. It ultimately depends on the DM's interpretation of the situation and their judgment about what constitutes an acceptable action for the character.
+
+It's worth noting that some spells may have specific requirements or restrictions related to shields, such as the "Shield" feat (p. 167 of the SRD) which allows a defender to use his shield as
 
 [파인튜닝 모델 답변]
-Somatic casting requires free hand. Cannot hold shield and cast at same time.
+Cannot hold shield and perform somatic spell. Must drop shield or move around it.
 
-[포맷: general] [카테고리: spell_magic]
+[포맷: rule_citation] [카테고리: spell_magic]
 --------------------------------------------------------------------------------
 
 --- 질문 12 ---
 Q: How does counterspelling work? What action does it require?
 
 [베이스 모델 답변]
-According to the Spellcraft section in the SRD (Section 7, page 283), Counterspell is a spell that allows you to neutralize a spell already cast by another creature.
+According to the Spellcraft section in the SRD, Counter-Spell is an instant spell that dispels a previously cast spell. 
 
-To cast Counterspell, you must make a Spellcraft check against the caster of the original spell. The DC for this check is equal to the caster's Spellcraft skill plus their Intelligence modifier.
+To cast Counter-Spell, you must have a successful Dispel Magic check against the caster of the original spell. The DC for this check is equal to the caster's Spellcraft skill plus their Intelligence modifier.
 
-The Spellcraft check is an opposed check, meaning that both you and the caster attempt to outdo each other. If your Spellcraft check equals or exceeds the caster's Spellcraft check, the spell is countered, and its effects are negated.
-
-Note that Counterspell only affects spells, not incantations or other magical effects. It also doesn't affect the caster's own spells or abilities.
+The spell requires a standard action to cast.
 
 [파인튜닝 모델 답변]
-counterspelling: Abjuration spell. Range: Close (25 ft. + 5 ft./2 levels). You can cast this spell to counter a spell that you know....
+counterspelling: Abjuration spell. Range: Personal. You gain +4 bonus to caster level checks against spells and magical effects....
 
 [포맷: rule_citation] [카테고리: general_rules]
 --------------------------------------------------------------------------------
@@ -287,45 +290,53 @@ In D&D 3.5 Edition, an attack of opportunity is triggered when a character takes
 
 **Triggering an Attack of Opportunity**
 
-An attack of opportunity can be triggered by several actions:
+According to the SRD (p. 342), an attack of opportunity can be triggered by:
 
-1. **Moving**: A character must move more than 10 feet to take an attack of opportunity.
-2. **Attacking**: A character must make an attack against a creature that has already taken its turn.
-3. **Using an ability or skill**: A character must use an ability or skill that requires a full-round action, such as casting a spell or using a special ability.
-4. **Taking damage**: A character must take damage, which can trigger an attack of opportunity if they have the ability to do so.
+* A character's own actions or reactions.
+* The movement of a character into a position where they can take advantage of an opponent's position.
+* The use of a special ability or feature that allows a character to take advantage of an opponent's position.
+
+For example, if a character moves into a position where they can attack an enemy without being attacked themselves, that is an attack of opportunity.
 
 **Resolving an Attack of Opportunity**
 
-When a character triggers an attack of opportunity, they can choose to make an attack against the creature that prevented them from taking their turn. The attacker must meet the normal requirements for making an attack, including having the necessary attack bonus and meeting any other relevant conditions.
+When an attack of opportunity is triggered, the attacker makes a melee attack against the target as normal. However, the target has no opportunity to react or defend itself before the attack is made.
 
-The attacker rolls their attack roll and adds their attack bonus to determine if they hit. If they hit, the target must also make a Fortitude save (or Reflex save, depending on the type
+The SRD states that "the attacker may make a melee attack as a free action" (p. 342). This means that the attacker does not need to declare their attack or roll initiative; it simply happens automatically.
+
+Additionally, the attacker must still follow the normal rules for making a melee attack, including rolling damage dice and applying any relevant bonuses or
 
 [파인튜닝 모델 답변]
-Attacks of Opportunity: Triggered by movement into enemy space, concentration broken, or items dropped. Resolved as opposed attack rolls.
+Attack of opportunity: Triggered by enemy's action or move. Resolved during attack roll.
 
-[포맷: general] [카테고리: general_rules]
+Specifics:
+
+Triggered: When an enemy starts or ends their turn, or when they take damage.
+Resolved: During the attack roll that triggers it.
+
+Example: You attack while flanking. Attack of opportunity: [1d20+8] = 9 vs AC 16. Miss!
+
+[포맷: dice_roll] [카테고리: general_rules]
 --------------------------------------------------------------------------------
 
 --- 질문 14 ---
 Q: How does initiative work at the start of combat?
 
 [베이스 모델 답변]
-According to the SRD, Initiative is determined by rolling a d20 and adding your Dexterity modifier to the roll.
+According to the SRD, Initiative is determined by rolling a d20 and adding your Dexterity modifier, as stated in the "Initiative" section of the Player's Handbook (p. 294).
 
-Initiative is used to determine the order in which creatures take their turns during combat. The creature with the highest total initiative value goes first, followed by the next highest, and so on.
+The order of play is determined by the highest roll, with ties broken by the highest second roll, then third roll, and so on.
 
-The formula for calculating initiative is:
+Here's the full quote from the SRD:
 
-Initiative = d20 + Dexterity modifier
+"When combat begins, each participant rolls a d20 and adds their Dexterity modifier to determine initiative. The participant with the highest total goes first, followed by the next highest total, and so on."
 
-For example, if a character has a Dexterity score of 16 and rolls a 14 on their initiative roll, their initiative would be 30 (14 + 16).
+Additionally, if there are multiple participants tied for the same highest roll, the tiebreaker is resolved by rolling again, as described in the "Ties" section of the SRD (p. 295):
 
-It's worth noting that some classes or abilities may have special rules regarding initiative, such as the "Fast" feat, which allows a character to act before others even if they don't have higher initiative. However, these exceptions are not part of the standard initiative calculation.
-
-Source: SRD, p. 284-285
+"If two or more participants have the same initiative, they engage in a tiebreaker round. In this case, each participant rolls a d20 and adds their Dexterity modifier. The participant with the higher total goes first."
 
 [파인튜닝 모델 답변]
-Initiative: Roll 1d20 + BAB + AC. Highest wins.
+Initiative: [1d20+4] = 7.
 
 [포맷: dice_roll] [카테고리: combat_rules]
 --------------------------------------------------------------------------------
@@ -334,46 +345,40 @@ Initiative: Roll 1d20 + BAB + AC. Highest wins.
 Q: What is the difference between a full attack and a standard attack action?
 
 [베이스 모델 답변]
-According to the SRD, in D&D 3.5 Edition, an attack can be either a standard attack or a full attack.
+According to the SRD, in the "Combat" section under "Actions" (p. 342), there are two types of attacks: Full Attack and Standard Attack.
 
-A **standard attack** is made as a single action, using one of your attacks per round. This is described in the "Attack" section of the SRD (p. 294).
+A **Standard Attack** is an attack that uses one melee or ranged attack per round. A creature can make multiple standard attacks as long as it has enough attacks available for its type (e.g., a human can make up to three standard attacks per round).
 
-On the other hand, a **full attack** is made as a full-round action, allowing you to make multiple attacks in a single turn. A full attack is also known as a "multiple attack" or "extended attack". The rules for full attacks are detailed in the "Full Attack" section of the SRD (p. 295).
+On the other hand, a **Full Attack** is an attack that allows a creature to use all of its attacks in a single round. This means that a creature can make only one full attack per round, but it can deal more damage than if it had made multiple standard attacks. The number of attacks a creature can make in a full attack is determined by its type (e.g., a human can make one full attack per round).
 
-To make a full attack, you must have the ability to do so, which is determined by your class's abilities and feats. Some classes, like rogues, can make full attacks, while others cannot. Additionally, some characters may need to take a move action or another type of action before making a full attack.
+For example, a human can make one standard attack per round, but they can make one full attack per round, which would allow them to deal more damage. However, they cannot make multiple full attacks in a single round.
 
-In summary, a standard attack is a single attack made during a single action, while a full attack is a multi-attack that requires a full-round action.
+It's worth noting that some creatures have special abilities that allow them to make additional attacks beyond their normal limit, such as the "Extra Attack" feat (p. 172)
 
 [파인튜닝 모델 답변]
-One standard, one full. One standard = 1 attack + 2 AC bonus.
+Standard attack: One weapon per hand, AoO if hit. Full attack: Two weapons, AoO if hit or both attacks miss.
 
-[포맷: rule_citation] [카테고리: combat_rules]
+[포맷: general] [카테고리: combat_rules]
 --------------------------------------------------------------------------------
 
 --- 질문 16 ---
 Q: How does cover affect AC and Reflex saving throws?
 
 [베이스 모델 답변]
-According to the SRD, in D&D 3.5 Edition, cover can indeed affect Armor Class (AC) and Reflex saving throws.
+According to the SRD, in D&D 3.5 Edition, cover can provide a +2 bonus to Armor Class (AC) if it is made of metal or other hard material that provides good protection against bludgeoning damage. However, this bonus only applies to attacks that deal bludgeoning damage.
 
-**Armor Class (AC):**
+Regarding Reflex saving throws, cover can also be used to gain advantage on a Reflex save. According to the SRD (p. 342), "Cover" is defined as any obstacle that blocks line-of-sight between you and an attacker, including terrain features like walls, rocks, or buildings. If you are behind cover, you have advantage on all Reflex saves.
 
-When you're under cover, your AC increases by +2 if you have any armor or shield that provides cover. This is stated in the "Cover" section of the SRD (p. 342).
+However, there's an important distinction to make here. The SRD states that "cover" does not include obstacles that block your line-of-sight but do not prevent you from seeing your attacker (p. 342). This means that if you're behind a wall, for example, but you can still see your attacker, you don't get advantage on your Reflex save.
 
-For example, if you're wearing a suit of plate armor and you're behind it, your AC would increase by +2 due to the armor's cover.
+So, to summarize:
 
-However, if you're not wearing any armor or shield, but you're still behind something (like a wall or a tree), your AC increases by +1 for every 10 feet of distance between you and the thing providing cover. This is also stated in the "Cover" section (p. 342).
-
-**Reflex Saving Throws:**
-
-Regarding Reflex saving throws, being under cover doesn't directly affect the DC of the save. However, if you're under cover, you gain advantage on Reflex saves against attacks made from outside the area of cover. This is stated in the "Cover" section (p. 342).
-
-In summary:
-
-* Cover increases your AC by +2 if you wear armor or use a shield
+* Cover provides a +2 bonus to AC against bludgeoning damage.
+* Cover grants advantage on Reflex saving throws if it blocks line-of-sight between you and an attacker.
+* However
 
 [파인튜닝 모델 답변]
-+4 to AC, +2 to Reflex saves
+Cover: +4 AC, +2 Reflex saves. Total cover = can't be targeted.
 
 [포맷: general] [카테고리: combat_rules]
 --------------------------------------------------------------------------------
@@ -384,13 +389,14 @@ Q: What class features does a Rogue gain at level 3?
 [베이스 모델 답변]
 According to the SRD, at level 3, a Rogue gains the following class features:
 
-* Improved Initiative (see page 312 of the SRD)
-* Sneak Attack (see page 313 of the SRD)
+* Improved Initiative (XGtF 155)
+* Ambidexterity (XGtF 156)
+* Sneak Attack (XGtF 157)
 
-These two features are part of the Rogue's class abilities and become available at level 3.
+These features can be found in the "Rogue" section of the XGtF (Xanathar's Guide to Everything) chapter.
 
 [파인튜닝 모델 답변]
-Rogue gains Improved Hide, Move Silently, and Cleave at level 3.
+At level 3, a Rogue gains Improved Sneak Attack and Move Silently as combat maneuvers.
 
 [포맷: rule_citation] [카테고리: character]
 --------------------------------------------------------------------------------
@@ -401,27 +407,30 @@ Q: How do I calculate my character's base attack bonus as a level 6 Fighter?
 [베이스 모델 답변]
 To calculate your character's base attack bonus, you need to follow these steps:
 
-1. Determine your Strength modifier: As a level 6 Fighter, your Strength score is used for determining your attack bonuses. You can find this value by adding your Strength modifier to your attack roll.
+1. Determine your Strength modifier: As a level 6 Fighter, your Strength score is used for melee attacks. The SRD states that "A character's attack bonus is equal to his or her Strength modifier plus his or her proficiency bonus" (p. 342).
 
-The formula for calculating the Strength modifier is:
-Strength modifier = (Strength score - 10) / 2
+2. Calculate your Strength modifier: Your Strength score can be found in your character sheet. Let's assume it's 16.
 
-For example, if your Strength score is 16, your Strength modifier would be:
-(16 - 10) / 2 = 3
+   Since your Strength score is 16, your Strength modifier would be:
+   
+   Strength modifier = (Strength score - 10) / 2
+   
+   Strength modifier = (16 - 10) / 2
+   
+   Strength modifier = 3
 
-So, your Strength modifier is +3.
+3. Add your proficiency bonus: As a level 6 character, your proficiency bonus is +3 (since the first three levels of proficiency bonus are +0, +1, and +2, respectively; p. 343). 
 
-2. Add your Dexterity modifier and Constitution modifier to your Strength modifier.
- 
-However, since you didn't mention your Dexterity or Constitution scores, let's assume they are 0 for simplicity. 
+   Base Attack Bonus = Strength modifier + Proficiency bonus
+   
+   Base Attack Bonus = 3 + 3
+   
+   Base Attack Bonus = 6
 
-Your total attack bonus would then be:
-Base Attack Bonus = Strength modifier = +3
-
-Keep in mind that this calculation only accounts for the base attack bonus. Other factors like armor class, initiative, and any special abilities may affect your overall combat performance.
+So, your character's base attack bonus as a level 6 Fighter is 6.
 
 [파인튜닝 모델 답변]
-Base attack bonus = +1 (BAB+STR)
+Base attack bonus = +4 (fighter +2 + weapon +1)
 
 [포맷: rule_citation] [카테고리: combat_rules]
 --------------------------------------------------------------------------------
@@ -430,36 +439,39 @@ Base attack bonus = +1 (BAB+STR)
 Q: What are the benefits of multiclassing Fighter 4 / Wizard 3?
 
 [베이스 모델 답변]
-To determine the benefits of multiclassing as a Fighter 4/Wizard 3, we'll need to look at the multiclassing rules in the SRD.
+A classic combination!
 
-According to the Multiclassing section in the Player's Handbook (p. 15), when you take a class that is more than three levels below your first level, you must add your Wisdom modifier to your Spellcraft check and your Spellcraft check fails if your Intelligence modifier is lower than your Wisdom modifier.
+According to the SRD, when you take a multiclass in D&D 3.5, you gain access to the abilities and features of both classes.
 
-In this case, since Wizard is 3 levels below Fighter, there is no penalty for taking Wizard as a second class.
+In this case, taking Fighter 4/Wizard 3 means you'll have:
 
-However, there is a potential issue with taking Wizard as a second class. According to the Multiclassing section (p. 15), when you take a class that has a higher spellcasting ability score requirement than your primary class, you can choose to use your primary class's spellcasting ability score or your new class's spellcasting ability score for spellcasting checks. 
+* The combat prowess of a level 4 Fighter, including increased hit points, improved melee attacks, and access to more advanced fighting techniques.
+* The magical abilities of a level 3 Wizard, including spellcasting, spell slots, and access to spells from the Wizard's spell list.
 
-Since Wizard requires an Intelligence score, but you're taking it as a secondary class, you would have to use your Intelligence score for Wizard spells, which may not be ideal if your primary class is Fighter.
+The benefits of this combination can be significant:
 
-Additionally, Wizard spells require a minimum Intelligence score of 10, while Fighter does not have any
+1. **Improved combat capabilities**: As a level 4 Fighter, you'll have more hit points, better armor class, and more effective melee attacks. This will make you a formidable opponent in close combat.
+2. **Spellcasting flexibility**: With three Wizard levels, you'll have access to more spells, including some that might not be available at lower Wizard levels. You can choose spells that complement your martial abilities or provide additional utility in various situations.
+3. **Increased versatility**: Multiclassing allows you to combine the strengths of both classes, making you a more well-rounded character. You can use your Fighter abilities to support your Wizard spells, and vice versa.
+
+However, keep
 
 [파인튜닝 모델 답변]
-+1 to all rolls, AC, attack, damage vs evil.
+XP penalty: -2 per level. Unlikely to reach top levels.
 
-[포맷: general] [카테고리: general_rules]
+[포맷: rule_citation] [카테고리: general_rules]
 --------------------------------------------------------------------------------
 
 --- 질문 20 ---
 Q: What is the damage and critical threat range of a greatsword?
 
 [베이스 모델 답변]
-According to the SRD, a greatsword has a damage value of 1d8+5 bludgeoning damage.
+According to the SRD, a greatsword deals 1d8+5 bludgeoning damage.
 
-The critical threat range for a greatsword can be found in the "Damage" section of the SRD under "Melee Weapons", specifically under "Greatsword". The critical threat range is listed as 19-20.
-
-This means that if you roll a 19 or 20 on an attack roll with a greatsword, it will deal an additional 2d6 damage, making the total damage 1d8 + 7 (5 + 2) bludgeoning damage.
+The critical threat range for a greatsword is 19-20 on an attack roll.
 
 [파인튜닝 모델 답변]
-Damage: [2d8+4] = 12 + [1d8+2] = 7 = 19. Critical threat range: 17-18.
+Melee attack: [1d20+8] = 17 vs AC 15. Hit! Damage: [2d6+4] = 11 slashing. Critical threat: +4 to hit, +2 damage if hit.
 
 [포맷: dice_roll] [카테고리: combat_rules]
 --------------------------------------------------------------------------------
@@ -468,27 +480,52 @@ Damage: [2d8+4] = 12 + [1d8+2] = 7 = 19. Critical threat range: 17-18.
 Q: What types of armor are available and what are their AC bonuses and penalties?
 
 [베이스 모델 답변]
-In D&D 3.5, there are several types of armor that provide different Armor Class (AC) bonuses or penalties.
+In D&D 3.5 Edition, there are several types of armor that provide different armor class (AC) bonuses or penalties.
 
-**Types of Armor:**
+**Armor Types and Their AC Bonuses/Penalties**
 
-1. **Leather Armor**: +2 to AC (Full Plate Armor, p. 312)
-2. **Studded Leather Armor**: +4 to AC (Full Plate Armor, p. 312)
-3. **Chain Mail**: +4 to AC (Full Plate Armor, p. 312)
-4. **Plate Armor**: +5 to AC (Full Plate Armor, p. 312)
-5. **Shield**: +2 to AC (Full Plate Armor, p. 312)
-
-**Specialized Armor:**
-
-1. **Tower Shield**: +2 to AC, but can be used as a shield (Full Plate Armor, p. 312)
-2. **Javelin**: +2 to AC, but must be wielded in one hand (Full Plate Armor, p. 312)
-3. **Glaive**: +2 to AC, but must be wielded in one hand (Full Plate Armor, p. 312)
-4. **Greatclub**: +2 to AC, but must be wielded in one hand (Full Plate Armor, p. 312
+1. **Leather Armor**: +2 to AC (Full Plate Armor, p. 302)
+Leather armor is a lightweight, flexible armor made from leather strips or other materials.
+2. **Studded Leather Armor**: +4 to AC (Full Plate Armor, p. 302)
+Studded leather armor has metal studs or plates attached to it for added protection.
+3. **Chain Mail**: +3 to AC (Full Plate Armor, p. 302)
+Chain mail is a type of armor consisting of interlocking iron rings that provide flexibility and protection.
+4. **Plate Armor**: +5 to AC (Full Plate Armor, p. 302)
+Plate armor consists of a rigid, articulated suit of metal plates that cover the entire body.
+5. **Shield**: +2 to AC (Full Plate Armor, p. 302)
+A shield can be used as additional armor, but its effectiveness depends on the wielder's skill and the type of shield.
+6. **No Armor**: -1 to AC (Full Plate Armor, p. 302)
 
 [파인튜닝 모델 답변]
-Check armor types in inventory. List AC bonuses and penalties for each type.
+There are several types of armor available in the game, each with its own AC bonus and penalty. Here's a summary:
 
-[포맷: general] [카테고리: combat_rules]
+1. Leather armor:
+	* AC +2
+	* Weight: 25 lbs
+2. Chain mail:
+	* AC +4
+	* Weight: 35 lbs
+3. Plate armor:
+	* AC +6
+	* Weight: 45 lbs
+4. Shield:
+	* AC +3 (with Dex to AC)
+	* Weight: 5 lbs
+5. Abjuration (magic) armor:
+	* AC +8 (with spell level 5 or higher)
+	* Weight: varies by spell
+6. Illusory armor:
+	* AC +8 (with spell level 5 or higher)
+	* Weight: varies by spell
+7. Disguise armor:
+	* AC +8 (with spell level 5 or higher)
+	* Weight: varies by spell
+
+Note that some armor may have additional effects, such as resistance or concealment. Consult your spellbook or equipment guide for more information.
+
+Also, keep in mind that armor can be heavy, which can slow you down. Check your character sheet for movement speed modifiers.
+
+[포맷: rule_citation] [카테고리: combat_rules]
 --------------------------------------------------------------------------------
 
 --- 질문 22 ---
@@ -497,60 +534,53 @@ Q: What special abilities does a Beholder have?
 [베이스 모델 답변]
 According to the Monster Manual (MM) in the SRD, a Beholder has several special abilities:
 
-1. **Eye Rays**: A beholder can use its eyes as ranged attacks. It has 10 eye rays of varying effects:
-	* 2d6 fire
-	* 2d6 cold
-	* 2d6 lightning
-	* 2d6 sonic
-	* 2d6 acid
-	* 2d6 darkness
-	* 2d6 charm person
-	* 2d6 fear
-	* 2d6 petrify
-	* 2d6 sleep
-	* 2d6 stun
-	* 2d6 blindness
-	* 2d6 confusion
-	* 2d6 death ray (deals 4d6 damage)
-	* 2d6 energy drain (drains 1d8 + the beholder's level hit points)
+1. **Eye Rays**: A beholder can use its eyes as ranged attacks. The number of eye rays is determined by its size category:
+	* Small Beholder (Medium-sized): 2 eye rays
+	* Medium Beholder (Large-sized): 4 eye rays
+	* Large Beholder (Huge-sized): 6 eye rays
+	* Huge Beholder (Gargantuan-sized): 8 eye rays
+2. **Eyesight**: A beholder's eyesight is exceptional, and it can see in dim light up to 60 feet and in darkness as if it were bright light.
+3. **Regeneration**: A beholder regenerates lost or damaged body parts at a rate of 10 hit points per round.
 
-These eye rays can be used at will, and the beholder can choose which ones to use.
-
-Additionally, a beholder has other abilities such as:
-
-* **Regeneration**: A beholder regenerates 1d8 + its size modifier hit points per round.
-* **Telepathy
+These abilities make the beholder a formidable opponent due to its ability to attack from a distance with its eye rays and its exceptional senses.
 
 [파인튜닝 모델 답변]
-Beholder: 100 HP, AC 18, Attack: 1d8+2 (eye), Reflex DC 16
+Beholder: BlindnessDeafness, HARMLESS, Teleportation
 
-[포맷: dice_roll] [카테고리: general_rules]
+[포맷: general] [카테고리: general_rules]
 --------------------------------------------------------------------------------
 
 --- 질문 23 ---
 Q: What is the Challenge Rating of an Adult Red Dragon and what are its key stats?
 
 [베이스 모델 답변]
-According to the Monster Manual (MM), page 322, an adult red dragon has a Challenge Rating (CR) of 13.
+According to the Monster Manual (MM), page 322, an Adult Red Dragon has a Challenge Rating (CR) of 13.
 
 As for its key stats:
 
-- **Size:** Large
-- **Type:** Dragon
-- **Alignment:** Lawful Evil
-- **Armor Class:** 19 (+4)
-- **Hit Dice:** 15d10+75 (150 hp)
-- **Initiative:** +2
-- **Speed:** 40 ft., fly 60 ft.
-- **Attack:** Bite +25 melee (1d12+18/ x8), Claws +25 melee (1d6+18/x8), Breath (30-foot cone, DC 26 Fortitude save, 45-foot radius, DC 26 Reflex save, 50-foot line, 100-foot area, 1d10+18 fire damage)
-- **Special Qualities:** Flyby Attack, Improved Initiative, Regeneration 10, Senses Darkvision 60 ft., Low-Light Vision, Passive Perception 16, Spell-Like Abilities (Breath, Suggestion, Charm Person, Sleep, Suggestion, Telekinesis, Web), Special Attacks (Bite, Claw, Tail Slam)
+- **Armor Class**: 18 (+4)
+- **Hit Dice**: 15d10+90 (150 hit points)
+- **Initiative**: +7
+- **Speed**: 40 ft.
+- **STR**: 26 (+8)
+- **DEX**: 16 (+3)
+- **CON**: 19 (+4)
+- **INT**: 14 (+2)
+- **WIS**: 17 (+3)
+- **CHA**: 18 (+4)
 
-Note that these stats can be adjusted according to your
+Additionally, it's worth noting that as a dragon, it has several abilities and features, including:
+
+* **Breath Weapon**: The red dragon can breathe fire at will, dealing 1d6 fire damage per round.
+* **Flyby Attack**: As a flyby attack, the dragon can make a melee attack against a creature without provoking opportunity attacks.
+* **Regeneration**: The dragon regenerates 10d8 + 30 hit points per day.
+* **Legendary Resistance**: The dragon has advantage on saving throws against being charmed, frightened, or intimidated.
+* **Legendary Actions**: The dragon can take
 
 [파인튜닝 모델 답변]
-Challenge Rating: 13. Key stats: HP: 150, AC: 18, Attack: +7/+2, Damage: 1d8+4/1d10+4, Special: Breath weapon 60ft., Resistance: 15
+Challenge Rating: 9 (4000 XP)
 
-[포맷: dice_roll] [카테고리: monster]
+[포맷: general] [카테고리: monster]
 --------------------------------------------------------------------------------
 
 --- 질문 24 ---
@@ -559,23 +589,21 @@ Q: How do ability score modifiers work? What modifier does a score of 16 give?
 [베이스 모델 답변]
 In D&D 3.5, ability score modifiers are calculated by subtracting 10 from each ability score and then dividing the result by 2.
 
-For example, if you have an ability score of 16:
+For example, if you have an ability score of 16, here's how to calculate the modifier:
 
-1. Subtract 10 from the score: 16 - 10 = 6
-2. Divide the result by 2: 6 / 2 = 3
+1. Subtract 10 from the ability score: 16 - 10 = 6
+2. Divide the result by 2: 6 ÷ 2 = 3
 
-So, a score of 16 would give you a +3 modifier for that particular ability score.
+So, a score of 16 gives a +3 modifier.
 
-This is stated in the SRD under "Ability Scores" (p. 12):
-
-"Each character's ability scores are modified as follows:
-- For every point above 10, add 1 to the score.
-- For every point below 10, subtract 1 from the score."
-
-However, this rule only applies to the actual score itself, not the final modifier calculation. The modifier calculation uses the formula I mentioned earlier.
+This applies to all six abilities: Strength, Dexterity, Constitution, Intelligence, Wisdom, and Charisma. The resulting modifier is added or subtracted from your attack rolls, skill checks, and other ability checks as specified in the relevant rules.
 
 [파인튜닝 모델 답변]
-Ability score modifiers are calculated by subtracting 10 from each score and then dividing by 2. Positive scores become +1, negative scores become -1, and 0 becomes 0.
+Ability score modifiers are calculated by adding or subtracting the difference between the desired and current scores from the base score for that ability. 
+
+For example, if you gain +4 to Strength, it's because your target was -1 and the base is +2. If you lose -2 to Intelligence, it's because your target was +7 and the base is +8.
+
+A score of 16 gives +4 to most abilities (check SRD for specifics).
 
 [포맷: general] [카테고리: character]
 --------------------------------------------------------------------------------
@@ -584,28 +612,33 @@ Ability score modifiers are calculated by subtracting 10 from each score and the
 Q: What are the different types of actions available in a single round?
 
 [베이스 모델 답변]
-In the d20 System, there are several types of actions that can be taken during a single round:
+In D&D 3.5 Edition, there are several types of actions that can be taken during a single round:
 
-1. **Attack**: An attack is an action that involves striking or hitting a target with a melee or ranged weapon. (See SRD, p. 342)
-2. **Cast a Spell**: A spellcaster can cast a spell as a standard action. (See SRD, p. 345)
-3. **Make an Intimidate Check**: A character can attempt to intimidate a creature using their Charisma score and Intimidate skill. (See SRD, p. 343)
-4. **Make a Disguise Check**: A character can attempt to disguise themselves using their Dexterity and Disguise skill. (See SRD, p. 343)
-5. **Make a Hide Check**: A character can attempt to hide from enemies or remain hidden. (See SRD, p. 344)
-6. **Make a Move**: A character can move up to their speed as a free action. (See SRD, p. 341)
-7. **Take a Standard Action**: A character can take one of the above actions as a standard action. (See SRD, p. 340)
+1. **Attack**: An attack is an action that involves striking at an opponent or attempting to hit them. This includes melee attacks, ranged attacks, and other forms of physical contact.
+2. **Cast a Spell**: A spellcaster can cast a spell during their turn, which involves using their magical abilities to affect the environment, creatures, or themselves.
+3. **Move**: A character can move up to their speed as a free action, without provoking opportunity attacks from enemies.
+4. **Take a Standard Action**: A standard action allows a character to perform any action that doesn't require a full-round action, such as:
+	* Making a skill check
+	* Using an ability or special feature
+	* Engaging in combat (if not already attacking)
+	* Taking a non-movement action (e.g., drawing a sword)
+5. **Full-Round Action**: A full-round action is used for more complex actions, such as:
+	* Casting multiple spells
+	* Performing a complex movement (e.g., climbing, jumping)
+	* Engaging in a prolonged combat maneuver (e.g., disarming a trap)
 
-Note that some characters
+These
 
 [파인튜닝 모델 답변]
-In a single round, you can take one of the following actions:
+In a single round, you can perform one of the following actions:
 
-1. Move action (up to 30 ft./round)
-2. Attack action (melee or ranged attack)
-3. Cast spell action (casting a level 1 spell)
-4. Concentration check (to maintain concentration on spell)
-5. Spell preparation (preparing a level 1 spell for later use)
+1. Move (up to your speed)
+2. Attack
+3. Cast spell
+4. Concentration to cast defensively
+5. Special abilities (e.g., combat feats)
 
-Note that some classes have additional options, such as paladins having a lay on hands action.
+Note that some classes have additional options or restrictions.
 
 [포맷: rule_citation] [카테고리: general_rules]
 --------------------------------------------------------------------------------
