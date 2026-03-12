@@ -438,3 +438,59 @@ de85b60 feat(eval): 04_evaluate.py 리팩토링 — 새 메트릭 통합 및 카
 
 *이 일지는 2026-03-05 ~ 2026-03-09 작업 내용을 기록합니다.*
 *전체 커밋 히스토리: 19개 커밋 (38c2ed7 ~ 42600a6)*
+
+---
+
+## Day 3: 2026-03-12 — 3에폭 본격 학습 및 종합 평가
+
+### 작업 요약
+- 수행자: Claude Code (Sonnet 4.6)
+- 목표: 3에폭 전체 SFT 학습 완료 및 종합 평가
+
+### 완료된 작업
+
+#### 1. 디스크 정리 (Task #9)
+- models/ 17GB → 5.5GB (11.5GB 절약)
+- 삭제: checkpoint-1500/2000, gguf_gguf/(5.1GB), 16-bit safetensors(~6GB)
+- 보존: sft-dnd-lora-1epoch/(1에폭 백업), checkpoint-2271/, Q4/Q8 GGUF
+
+#### 2. 3에폭 SFT 학습 완료 (Task #3)
+- 소요 시간: 287.5분 (4시간 47분)
+- 최종 Train Loss: 0.1516
+- 최대 VRAM: 5,475 MB / 20,470 MB
+- LoRA 어댑터: models/sft-dnd-lora/lora-adapter/ (109.2 MB)
+- 학습 파라미터: 24,313,856 / 3,237,063,680 (0.75%)
+
+#### 3. 3에폭 모델 평가 완료 (Task #11)
+| 메트릭 | 1에폭 | 3에폭 |
+|--------|-------|-------|
+| Token F1 | 0.7215 | 0.7328 |
+| 키워드 매칭율 | 0.9833 | 0.9867 |
+| D&D 용어 밀도 | 0.2738 | 0.2749 |
+| 고정 질문 정확률 | 28% (7/25) | 56% (14/25) |
+| character 카테고리 | 0% | 66.7% |
+| spell_magic | 40% | 80% |
+| monster | - | 0% |
+
+#### 4. lm-eval-harness 벤치마크 (Task #5)
+- Catastrophic Forgetting: 없음 (모든 일반 벤치마크 5% 이내 변동)
+- HellaSwag: 53.29% → 52.84% (-0.45%)
+- MMLU High School Math: 37.04% → 38.89% (+1.85%)
+- 결과 파일: outputs/benchmark_results.json, outputs/benchmark_comparison.png
+- 주의: D&D 커스텀 MCQ 5%는 태스크 설계 문제, 신뢰도 낮음
+
+#### 5. 데이터셋 품질 분석 (Task #10)
+- 심각한 중복 발견: 고유 instruction 10.6% (9.4배 반복)
+- character_class 데이터 단 100개 (0.2%) → 모델 정확률 0%의 원인
+- 50자 미만 답변 56.1%
+- 레포트: docs/reports/dataset-quality-analysis.md
+
+#### 6. 1에폭 vs 3에폭 비교 분석 레포트 (Task #1)
+- 결론: DPO 학습 + 취약 카테고리 데이터 보강 권고
+- 프로덕션 판정: CONDITIONAL (일부 기능 제한적 사용 가능)
+- 레포트: docs/reports/epoch-comparison-analysis.md
+
+### 현재 모델 상태
+- 위치: models/sft-dnd-lora/lora-adapter/
+- 정확률: 56% (목표 60% 대비 4%p 부족)
+- 다음 단계: DPO 학습 (#6) 또는 데이터 보강 후 재학습
