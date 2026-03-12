@@ -45,10 +45,24 @@ console = Console()
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # LoRA 어댑터가 저장된 경로 (파인튜닝 결과물)
-# lora-adapter 하위 디렉토리가 있으면 그 경로를 사용
-_base_lora_dir = PROJECT_ROOT / "models" / "sft-dnd-lora"
-_lora_subdir = _base_lora_dir / "lora-adapter"
-LORA_MODEL_DIR = _lora_subdir if (_lora_subdir / "adapter_config.json").exists() else _base_lora_dir
+# 환경변수 LORA_MODEL_DIR로 경로를 오버라이드할 수 있습니다.
+# DPO 모델: models/dpo-dnd-lora
+# SFT 모델: models/sft-dnd-lora
+import os as _os
+_env_lora_dir = _os.environ.get("LORA_MODEL_DIR")
+if _env_lora_dir:
+    LORA_MODEL_DIR = Path(_env_lora_dir)
+else:
+    # 기본값: DPO 모델 우선, 없으면 SFT 모델 사용
+    _dpo_dir = PROJECT_ROOT / "models" / "dpo-dnd-lora"
+    _sft_dir = PROJECT_ROOT / "models" / "sft-dnd-lora"
+    _sft_subdir = _sft_dir / "lora-adapter"
+    if (_dpo_dir / "adapter_config.json").exists():
+        LORA_MODEL_DIR = _dpo_dir
+    elif (_sft_subdir / "adapter_config.json").exists():
+        LORA_MODEL_DIR = _sft_subdir
+    else:
+        LORA_MODEL_DIR = _sft_dir
 
 # GGUF 변환 결과가 저장될 경로
 GGUF_OUTPUT_DIR = PROJECT_ROOT / "models" / "gguf"
@@ -486,9 +500,11 @@ def main():
     # ── Step 2: GGUF 변환 ──
     # 변환할 양자화 방식 목록
     # 각 항목: (양자화 방식 이름, 출력 파일명)
+    # 모델 유형에 따라 출력 파일명 결정
+    _model_prefix = "dnd-expert-dpo" if "dpo" in str(LORA_MODEL_DIR) else "dnd-expert"
     quantization_configs = [
-        ("q4_k_m", "dnd-expert-q4_k_m"),  # 추천: 크기/품질 균형
-        ("q8_0", "dnd-expert-q8_0"),       # 고품질
+        ("q4_k_m", f"{_model_prefix}-q4_k_m"),  # 추천: 크기/품질 균형
+        ("q8_0", f"{_model_prefix}-q8_0"),       # 고품질
     ]
 
     # 변환 결과를 저장할 딕셔너리

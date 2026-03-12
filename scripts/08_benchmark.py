@@ -409,8 +409,8 @@ def run_lm_eval_python_api(
     console = _get_console()
 
     # model_args 문자열을 구성합니다.
-    # load_in_4bit=True: 4비트 양자화로 로드하여 GPU 메모리를 절약합니다.
-    model_args = f"pretrained={model_path},load_in_4bit=True"
+    # dtype=float16: float16으로 로드 (load_in_4bit은 lm-eval 0.4.x에서 직접 지원하지 않음)
+    model_args = f"pretrained={model_path},dtype=float16"
 
     # PEFT(LoRA) 어댑터가 있으면 model_args에 추가합니다.
     if peft_path:
@@ -485,7 +485,7 @@ def run_lm_eval_subprocess(
     console = _get_console()
 
     # model_args 구성
-    model_args = f"pretrained={model_path},load_in_4bit=True"
+    model_args = f"pretrained={model_path},dtype=float16"
     if peft_path:
         model_args += f",peft={peft_path}"
 
@@ -494,8 +494,9 @@ def run_lm_eval_subprocess(
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # lm_eval 명령어를 구성합니다.
+    # python3.11로 명시 실행 (torch가 python3.11에 설치되어 있음)
     cmd = [
-        "lm_eval",
+        "python3.11", "-m", "lm_eval",
         "--model",
         "hf",
         "--model_args",

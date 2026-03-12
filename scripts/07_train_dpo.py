@@ -157,7 +157,17 @@ def load_sft_model(config):
     console.print("[bold magenta]  1단계: SFT 모델 로드[/bold magenta]")
     console.print("[bold magenta]========================================[/bold magenta]\n")
 
-    sft_model_path = str(PROJECT_ROOT / config["sft_model_path"])
+    # ---- lora-adapter 서브디렉토리 자동 탐색 ----
+    # 03_train_sft.py는 어댑터를 models/sft-dnd-lora/lora-adapter/ 에 저장합니다.
+    # 설정 파일에는 상위 경로(models/sft-dnd-lora)만 지정되어 있으므로
+    # 실제 adapter_config.json 위치를 확인하여 올바른 경로를 사용합니다.
+    _base_lora_dir = PROJECT_ROOT / config["sft_model_path"]
+    _lora_subdir = _base_lora_dir / "lora-adapter"
+    if (_lora_subdir / "adapter_config.json").exists():
+        sft_model_path = str(_lora_subdir)
+        console.print(f"  [dim]lora-adapter 서브디렉토리 발견: {_lora_subdir.relative_to(PROJECT_ROOT)}[/dim]")
+    else:
+        sft_model_path = str(_base_lora_dir)
 
     console.print(f"  모델 경로: [cyan]{sft_model_path}[/cyan]")
     console.print(f"  4비트 양자화: [cyan]{config['load_in_4bit']}[/cyan]")
@@ -195,7 +205,7 @@ def load_validation_data():
     반환값:
         Dataset: validation 데이터셋 객체
     """
-    from datasets import load_dataset
+    from datasets import load_dataset, load_from_disk
 
     console = _get_console()
 
@@ -203,10 +213,38 @@ def load_validation_data():
     console.print("[bold magenta]  2단계: Validation 데이터 로드[/bold magenta]")
     console.print("[bold magenta]========================================[/bold magenta]\n")
 
+    # ---- 1순위: 로컬 처리 데이터 사용 ----
+    # 02_prepare_data.py가 생성한 validation split을 먼저 시도합니다.
+    local_val_path = PROJECT_ROOT / "data" / "processed" / "dnd-mechanics-chat" / "validation"
+    if local_val_path.exists():
+        try:
+            dataset = load_from_disk(str(local_val_path))
+            console.print(f"  로컬 Validation 데이터 로드: [cyan]{local_val_path.relative_to(PROJECT_ROOT)}[/cyan]")
+            console.print(f"  Validation 데이터 수: [green]{len(dataset):,}[/green]개")
+            console.print("[bold green]  데이터 로드 완료![/bold green]\n")
+            return dataset
+        except Exception as e:
+            console.print(f"  [yellow]로컬 데이터 로드 실패 ({e}), HuggingFace에서 로드 시도...[/yellow]")
+
+    # ---- 2순위: HuggingFace에서 로드 (train split의 마지막 10% 사용) ----
+    # HuggingFace의 m0no1/dnd-mechanics-dataset에는 validation split이 없으므로
+    # train split 전체를 받아 마지막 10%를 validation으로 사용합니다.
     try:
-        # D&D 데이터셋의 validation split만 로드합니다.
-        dataset = load_dataset("m0no1/dnd-mechanics-dataset", split="validation")
-        console.print(f"  Validation 데이터 수: [green]{len(dataset):,}[/green]개")
+        console.print("  HuggingFace에서 데이터셋 로드 중...")
+        full_dataset = load_dataset("m0no1/dnd-mechanics-dataset")
+
+        if "validation" in full_dataset:
+            dataset = full_dataset["validation"]
+            console.print(f"  Validation split 사용: [green]{len(dataset):,}[/green]개")
+        else:
+            # validation split이 없으면 train의 마지막 10%를 사용합니다.
+            train_data = full_dataset["train"]
+            split_idx = int(len(train_data) * 0.9)
+            dataset = train_data.select(range(split_idx, len(train_data)))
+            console.print(
+                f"  Validation split 없음 → Train 마지막 10% 사용: [green]{len(dataset):,}[/green]개"
+            )
+
         console.print("[bold green]  데이터 로드 완료![/bold green]\n")
         return dataset
 
@@ -689,7 +727,14 @@ def compare_models(model, tokenizer, config):
     console.print("  SFT 원본 모델을 비교용으로 로드합니다...\n")
 
     try:
-        sft_model_path = str(PROJECT_ROOT / config["sft_model_path"])
+        # lora-adapter 서브디렉토리 자동 탐색 (load_sft_model과 동일한 로직)
+        _base_lora_dir = PROJECT_ROOT / config["sft_model_path"]
+        _lora_subdir = _base_lora_dir / "lora-adapter"
+        if (_lora_subdir / "adapter_config.json").exists():
+            sft_model_path = str(_lora_subdir)
+            console.print(f"  [dim]lora-adapter 서브디렉토리 발견: {_lora_subdir.relative_to(PROJECT_ROOT)}[/dim]")
+        else:
+            sft_model_path = str(_base_lora_dir)
         sft_model, sft_tokenizer = FastLanguageModel.from_pretrained(
             model_name=sft_model_path,
             max_seq_length=config["max_seq_length"],
