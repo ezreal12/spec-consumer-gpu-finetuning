@@ -23,7 +23,7 @@ gguf_path: "models/gguf"
 
 # Ollama Modelfile 경로
 # Modelfile은 모델의 설정(시스템 프롬프트, 파라미터 등)을 정의합니다
-modelfile_path: "models/gguf/Modelfile-q4_k_m"
+modelfile_path: "models/gguf/Modelfile"
 
 # === 서버 설정 ===
 
