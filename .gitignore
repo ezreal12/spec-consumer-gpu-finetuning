@@ -113,14 +113,6 @@ models/gguf/manifests/
 # HuggingFace caches
 huggingface_tokenizers_cache/
 
-# Claude Code / Serena tool configs (third-party skills)
-.claude/skills/
-.claude/tools/
-.claude/commands/
-
-# Serena 메모리 (로컬 AI 메모리, 프로젝트 코드와 무관)
-.serena/memories/
-.serena/cache/
 
 # lm-eval 벤치마크 캐시 (재현 가능하므로 제외)
 outputs/lm_eval_results/
