@@ -96,6 +96,20 @@ models/sft-dnd-lora/checkpoint-*/optimizer.pt
 models/sft-dnd-lora/checkpoint-*/scheduler.pt
 *.bin
 
+# Training checkpoints (대용량, lora-adapter만 보존)
+models/sft-dnd-lora/checkpoint-*/
+models/dpo-dnd-lora/checkpoint-*/
+
+# 1epoch 백업 모델 (safetensors 포함 대용량)
+models/sft-dnd-lora-1epoch/
+
+# DPO 어댑터 (safetensors 포함 대용량)
+models/dpo-dnd-lora/
+
+# Ollama 서빙 캐시 (GGUF blob, 1.9GB+)
+models/gguf/blobs/
+models/gguf/manifests/
+
 # HuggingFace caches
 huggingface_tokenizers_cache/
 
@@ -103,3 +117,11 @@ huggingface_tokenizers_cache/
 .claude/skills/
 .claude/tools/
 .claude/commands/
+
+# Serena 메모리 (로컬 AI 메모리, 프로젝트 코드와 무관)
+.serena/memories/
+.serena/cache/
+
+# lm-eval 벤치마크 캐시 (재현 가능하므로 제외)
+outputs/lm_eval_results/
+outputs/lm_eval_tasks/
